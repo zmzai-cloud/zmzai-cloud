@@ -3,12 +3,13 @@
 /**
  * ProductShowcase — 每个产品独立的视觉展示组件。
  * 不再用统一模板，每个产品有自己的视觉语言：
- * - Relay: API 调用 mockup
- * - Sandbox: 终端 mockup
- * - Agent: 任务流节点
+ * - Margin: API 调用 mockup（relay.zmzai.cloud）
+ * - Plate: 终端 mockup（sandbox.zmzai.cloud）
+ * - Quill: 任务流节点
  * - Muzhi: 博客卡片
- * - WorkOS: 仪表盘 widget
- * - Hub: 产品地图
+ * - Index: 仪表盘 widget（workos.zmzai.cloud）
+ * - Tome: 记忆卷帙 / Data: 行情报价 / Colophon: 排行榜 / Lectern: 桌面工作台
+ * - Folio: 产品地图
  */
 
 /* ── Relay — API 调用 mockup ── */
@@ -28,7 +29,7 @@ function RelayApi() {
         <div className="text-muted">{"// Request"}</div>
         <div>
           <span className="text-accent">curl</span>{" "}
-          <span className="text-ink-2">https://m.zmzai.cloud/v1/chat</span>
+          <span className="text-ink-2">https://relay.zmzai.cloud/v1/chat</span>
         </div>
         <div className="pl-4 text-ink-2">{"-d '{"}</div>
         <div className="pl-8">
@@ -75,7 +76,7 @@ function SandboxTerminal() {
         <span className="showcase-dot" />
         <span className="showcase-dot" />
         <span className="showcase-dot" />
-        <span className="ml-2">sandbox — z.zmzai.cloud</span>
+        <span className="ml-2">sandbox — sandbox.zmzai.cloud</span>
         <span className="ml-auto font-mono text-[10px] text-success">● running</span>
       </div>
       <div className="showcase-code bg-dark-bg text-dark-ink">
@@ -259,16 +260,16 @@ function WorkOsDash() {
 function HubMap() {
   const items = [
     { name: "Muzhi", x: 50, y: 12 },
-    { name: "Sandbox", x: 12, y: 42 },
-    { name: "Relay", x: 88, y: 42 },
-    { name: "Agent", x: 22, y: 82 },
-    { name: "WorkOS", x: 78, y: 82 },
+    { name: "Plate", x: 12, y: 42 },
+    { name: "Margin", x: 88, y: 42 },
+    { name: "Quill", x: 22, y: 82 },
+    { name: "Index", x: 78, y: 82 },
   ];
   return (
     <div className="relative w-full h-[260px]">
       {/* 中心 Hub */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full border-2 border-accent flex items-center justify-center bg-bg z-10">
-        <span className="font-mono text-[11px] text-accent font-bold">Hub</span>
+        <span className="font-mono text-[11px] text-accent font-bold">Folio</span>
       </div>
       {/* 连接线 */}
       <svg
@@ -352,6 +353,118 @@ function ArenaLeaderboard() {
   );
 }
 
+/* ── Tome — 记忆卷帙 mockup ── */
+function TomeMemory() {
+  const entries = [
+    { title: "偏好：代码注释用中文", book: "工程习惯", date: "09-12" },
+    { title: "zmzai 部署管线：方案 A 秒切", book: "基础设施", date: "09-04" },
+    { title: "Tailwind v4 token 同步要点", book: "工程习惯", date: "08-28" },
+  ];
+  return (
+    <div className="showcase-shell">
+      <div className="showcase-titlebar">
+        <span className="showcase-dot" />
+        <span>tome — memory.zmzai.cloud</span>
+        <span className="ml-auto font-mono text-[10px] text-success">3 books</span>
+      </div>
+      <div className="p-5">
+        <div className="flex flex-col gap-3">
+          {entries.map((e) => (
+            <div key={e.title} className="flex items-start gap-3 pb-3 border-b border-line last:border-0 last:pb-0">
+              <div className="flex-1 min-w-0">
+                <div className="text-sm font-semibold text-ink leading-snug truncate">{e.title}</div>
+                <div className="flex items-center gap-2 mt-1">
+                  <span className="font-mono text-[10px] px-1 py-0.5 bg-surface text-muted rounded-sm">
+                    {e.book}
+                  </span>
+                  <span className="font-mono text-[10px] text-muted">{e.date}</span>
+                </div>
+              </div>
+              <span className="font-mono text-[10px] text-muted shrink-0 mt-0.5">recalled</span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 pt-3 border-t border-line flex items-center gap-2">
+          <span className="font-mono text-[10px] px-1 py-0.5 bg-accent/10 text-accent rounded-sm">MEMORY</span>
+          <span className="font-mono text-[10px] text-muted">跨会话 · 越用越厚的那一本</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Data — 行情服务 mockup ── */
+function DataQuotes() {
+  const rows = [
+    { sym: "600519", name: "贵州茅台", px: "1412.60", chg: "+1.24%", up: true },
+    { sym: "BTC/USDT", name: "比特币", px: "67,412", chg: "+2.87%", up: true },
+    { sym: "300750", name: "宁德时代", px: "182.35", chg: "-0.62%", up: false },
+  ];
+  return (
+    <div className="showcase-shell">
+      <div className="showcase-titlebar">
+        <span className="showcase-dot" />
+        <span>quotes — data.zmzai.cloud</span>
+        <span className="ml-auto font-mono text-[10px] text-success">daily · realtime</span>
+      </div>
+      <div className="p-5">
+        <div className="grid grid-cols-[5rem_1fr_4.5rem_3.5rem] gap-2 font-mono text-[10px] text-muted pb-2 mb-1 border-b border-line">
+          <span>SYMBOL</span>
+          <span>NAME</span>
+          <span className="text-right">LAST</span>
+          <span className="text-right">CHG</span>
+        </div>
+        {rows.map((r) => (
+          <div key={r.sym} className="grid grid-cols-[5rem_1fr_4.5rem_3.5rem] gap-2 items-baseline py-2 border-b border-line last:border-0">
+            <span className="font-mono text-xs text-ink">{r.sym}</span>
+            <span className="text-sm text-ink-2 truncate">{r.name}</span>
+            <span className="font-mono text-xs text-right text-ink-2">{r.px}</span>
+            <span className={`font-mono text-xs text-right ${r.up ? "text-accent" : "text-muted"}`}>{r.chg}</span>
+          </div>
+        ))}
+        <div className="mt-3 pt-3 border-t border-line flex items-center gap-2">
+          <span className="font-mono text-[10px] px-1 py-0.5 bg-accent/10 text-accent rounded-sm">A股 + 加密</span>
+          <span className="font-mono text-[10px] text-muted">日线 · 报价 · 开放 API</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Lectern — 桌面工作台 mockup ── */
+function LecternDesktop() {
+  return (
+    <div className="showcase-shell">
+      <div className="showcase-titlebar">
+        <span className="showcase-dot" />
+        <span className="showcase-dot" />
+        <span className="showcase-dot" />
+        <span className="ml-2">lectern — local agent loop</span>
+        <span className="ml-auto font-mono text-[10px] text-success">● running</span>
+      </div>
+      <div className="showcase-code">
+        <div className="text-muted">{"// agent 在本机运行"}</div>
+        <div>
+          <span className="text-accent">session</span>{" "}
+          <span className="text-ink-2">resume — 断点续传</span>
+        </div>
+        <div className="pl-4 text-ink-2">
+          <span className="text-accent">diff</span> src/lib/engine.ts{" "}
+          <span className="font-mono text-[10px] text-success">+24 −6</span>
+        </div>
+        <div className="pl-4">
+          <span className="text-accent">permission</span>{" "}
+          <span className="text-ink-2">write:src/** → approved</span>
+        </div>
+        <div className="mt-3 pt-3 border-t border-line flex items-center gap-2">
+          <span className="font-mono text-[10px] px-1 py-0.5 bg-accent/10 text-accent rounded-sm">DESKTOP</span>
+          <span className="font-mono text-[10px] text-muted">Electron · 增量投影 · Shiki diff · 权限审计</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ── 主组件 ── */
 export function ProductShowcase({ productId }: { productId: string }) {
   switch (productId) {
@@ -365,8 +478,14 @@ export function ProductShowcase({ productId }: { productId: string }) {
       return <MuzhiBlog />;
     case "workos":
       return <WorkOsDash />;
+    case "memory":
+      return <TomeMemory />;
+    case "data":
+      return <DataQuotes />;
     case "arena":
       return <ArenaLeaderboard />;
+    case "lectern":
+      return <LecternDesktop />;
     case "hub":
       return <HubMap />;
     default:

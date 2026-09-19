@@ -59,7 +59,7 @@ const workflowSteps = [
     title: "统一入口",
     product: "hub",
     note: "一个账号通行所有产品，工作台聚合全部入口",
-    desc: "一个账号，访问所有 AI 产品。Relay 提供模型接口，Sandbox 提供执行环境，Agent 编排任务流。",
+    desc: "一个账号，访问所有 AI 产品。Margin 提供模型接口，Plate 提供执行环境，Quill 编排任务流。",
   },
   {
     num: "02",
@@ -67,7 +67,7 @@ const workflowSteps = [
     title: "模型路由",
     product: "relay",
     note: "选定接口后，鉴权、计费、路由自动带入调用链",
-    desc: "Relay 统一接入 OpenAI、Anthropic、DeepSeek 等模型，自动故障转移和智能路由。",
+    desc: "Margin 统一接入 OpenAI、Anthropic、DeepSeek 等模型，自动故障转移和智能路由。",
   },
   {
     num: "03",
@@ -75,7 +75,7 @@ const workflowSteps = [
     title: "安全执行",
     product: "sandbox",
     note: "每个任务独立容器，资源与网络全程受限",
-    desc: "Sandbox 为每个 Agent 任务提供隔离容器，限制资源、网络和超时，确保代码安全运行。",
+    desc: "Plate 为每个 Agent 任务提供隔离容器，限制资源、网络和超时，确保代码安全运行。",
   },
   {
     num: "04",
@@ -83,7 +83,7 @@ const workflowSteps = [
     title: "知识沉淀",
     product: "muzhi",
     note: "实践沉淀为文章，交付整合进工作台",
-    desc: "Muzhi 博客记录技术实践，WorkOS 工作台整合写作、检索、交付全流程。",
+    desc: "Muzhi 博客记录技术实践，Index 工作台整合写作、检索、交付全流程。",
   },
 ];
 
@@ -101,7 +101,7 @@ const integrations = [
 
 /* ── Stats ── */
 const stats = [
-  { value: 7, suffix: "", label: "条产品线" },
+  { value: 10, suffix: "", label: "条产品线" },
   { value: 8, suffix: "+", label: "模型渠道" },
   { value: 1, suffix: "", label: "统一账号" },
   { value: 0, suffix: "", label: "厂商锁定" },
@@ -110,32 +110,32 @@ const stats = [
 /* ── CTA checklist ── */
 const ctaChecks = [
   "注册即得统一账号，所有产品一登即达",
-  "Relay 兼容 OpenAI 接口标准，换个 base_url 就能接入",
+  "Margin 兼容 OpenAI 接口标准，换个 base_url 就能接入",
   "Muzhi 知识内容免费开放阅读",
-  "Sandbox 与 Agent 内测中，登录后可申请体验",
+  "Colophon 竞技场免费开放，Plate 与 Index 内测中可申请体验",
 ];
 
 /* ── FAQ data ── */
 const faqs = [
   {
     q: "zmzai.cloud 是什么？",
-    a: "zmzai.cloud 是知末智云的 AI 产品系统枢纽。它整合了模型接口（Relay）、沙箱执行（Sandbox）、Agent 工作台、知识博客（Muzhi）等产品，提供统一的账号和入口。",
+    a: "zmzai.cloud 是知末智云的 AI 产品系统枢纽。它整合了模型接口（Margin）、沙箱执行（Plate）、Agent 工作台（Quill）、知识博客（Muzhi）等产品，提供统一的账号和入口。",
   },
   {
-    q: "Relay 和直接调用 OpenAI API 有什么区别？",
-    a: "Relay 提供统一的 API 接口，支持多模型路由、自动故障转移、统一计费和鉴权。你只需要对接一个 endpoint，就能使用所有主流模型。",
+    q: "Margin 和直接调用 OpenAI API 有什么区别？",
+    a: "Margin 提供统一的 API 接口，支持多模型路由、自动故障转移、统一计费和鉴权。你只需要对接一个 endpoint，就能使用所有主流模型。",
   },
   {
-    q: "Sandbox 如何保证安全？",
+    q: "Plate 如何保证安全？",
     a: "每个任务运行在独立的容器中，限制 CPU、内存、网络访问和执行时间。代码执行完毕后容器自动销毁，不留任何残留。",
   },
   {
     q: "可以免费试用吗？",
-    a: "Muzhi 博客内容免费开放阅读。Relay 和 Sandbox 提供免费额度，注册后即可使用。详细定价请参考各产品页面。",
+    a: "Muzhi 博客内容免费开放阅读。Margin 和 Plate 提供免费额度，注册后即可使用。详细定价请参考各产品页面。",
   },
   {
     q: "如何接入？",
-    a: "开发者可以通过 Relay 的 OpenAI 兼容接口直接接入，只需更换 base URL 和 API Key。文档见 m.zmzai.cloud/docs。",
+    a: "开发者可以通过 Margin 的 OpenAI 兼容接口直接接入，只需更换 base URL 和 API Key。文档见 relay.zmzai.cloud/docs。",
   },
 ];
 
@@ -162,7 +162,7 @@ export default function HomePage() {
               到 Agent 工作台。
             </h1>
             <p className="text-lg sm:text-xl leading-relaxed text-ink-2 max-w-xl mb-10">
-              Relay、Sandbox、Agent、Muzhi——各自独立运行，从同一个入口出发。
+              Margin、Plate、Quill、Muzhi——各自独立运行，从同一个入口出发。
               一个账号，打通 AI 开发全链路。
             </p>
 
@@ -179,7 +179,7 @@ export default function HomePage() {
 
           {/* Pipeline breadcrumb */}
           <Pipeline
-            items={["想法", "Relay 接口", "Sandbox 执行", "Agent 编排", "交付沉淀"]}
+            items={["想法", "Margin 接口", "Plate 执行", "Quill 编排", "交付沉淀"]}
             current={1}
           />
         </div>
@@ -209,7 +209,7 @@ export default function HomePage() {
             </WhyCard>
             <WhyCard icon={<IconPlug />} title="接入而非重造">
               <p className="text-sm leading-relaxed text-ink-2">
-                Relay 兼容 OpenAI 接口标准，换个 base_url 就用上多模型路由。
+                Margin 兼容 OpenAI 接口标准，换个 base_url 就用上多模型路由。
               </p>
             </WhyCard>
             <WhyCard icon={<IconAudit />} title="可审计可控">
@@ -283,7 +283,7 @@ export default function HomePage() {
               产品矩阵
             </h2>
             <p className="text-lg text-ink-2 max-w-lg">
-              七款产品，从开发链路到消费级竞技场。
+              十款产品，从开发链路到消费级竞技场。
             </p>
           </div>
 
@@ -347,7 +347,7 @@ export default function HomePage() {
               一套接口，接所有模型
             </h2>
             <p className="text-lg text-ink-2 max-w-xl">
-              Relay 已对接主流模型渠道，兼容 OpenAI API 标准——换 base_url 与
+              Margin 已对接主流模型渠道，兼容 OpenAI API 标准——换 base_url 与
               API Key 即可完成迁移。
             </p>
           </div>
@@ -355,7 +355,7 @@ export default function HomePage() {
             {integrations.map((name) => (
               <Chip key={name}>{name}</Chip>
             ))}
-            <Chip dot={false} href="https://m.zmzai.cloud/docs">
+            <Chip dot={false} href="https://relay.zmzai.cloud/docs">
               查看全部渠道 <span className="arrow-slide">→</span>
             </Chip>
           </div>
@@ -442,7 +442,7 @@ export default function HomePage() {
                 <LandingButton href={`${AUTH_URL}/register`} arrow>
                   免费注册
                 </LandingButton>
-                <LandingButton href="https://m.zmzai.cloud/docs" variant="outline">
+                <LandingButton href="https://relay.zmzai.cloud/docs" variant="outline">
                   API 文档
                 </LandingButton>
               </div>
@@ -486,7 +486,7 @@ export default function HomePage() {
             <span className="text-accent">AI 产品系统。</span>
           </h2>
           <p className="text-lg text-ink-2 mb-10 max-w-md mx-auto">
-            登录后可通过统一工作台访问所有产品。API 开发者可直接接入 Relay。
+            登录后可通过统一工作台访问所有产品。API 开发者可直接接入 Margin。
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <LandingButton href={LOGIN_URL} arrow>
