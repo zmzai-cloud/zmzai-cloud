@@ -99,7 +99,21 @@ export const letterProducts: ProductLine[] = [
   },
 ];
 
-export const allProducts: ProductLine[] = [rootProduct, ...letterProducts];
+/** Colophon：AI 交易员验证竞技场（全词子域，同 muzhi 一样不在 z·m·z·a·i 字母体系内）。 */
+export const arenaProduct: ProductLine = {
+  id: "arena",
+  letter: "A",
+  hanzi: "竞技",
+  name: "Colophon",
+  tagline: "AI 交易员验证竞技场",
+  description:
+    "AI 交易策略在隔离沙箱真实回测，手续费滑点涨跌停照算。夏普排行榜、同行情对决、黑天鹅压测、共识信号——每份业绩都可复现、可审计，杜绝 PS 收益图。",
+  status: "live",
+  href: "https://arena.zmzai.cloud",
+  supportsReturnUrl: false,
+};
+
+export const allProducts: ProductLine[] = [rootProduct, ...letterProducts, arenaProduct];
 
 export function statusLabel(status: ProductStatus): string {
   switch (status) {

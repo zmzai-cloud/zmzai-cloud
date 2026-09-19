@@ -101,7 +101,7 @@ const integrations = [
 
 /* ── Stats ── */
 const stats = [
-  { value: 6, suffix: "", label: "条产品线" },
+  { value: 7, suffix: "", label: "条产品线" },
   { value: 8, suffix: "+", label: "模型渠道" },
   { value: 1, suffix: "", label: "统一账号" },
   { value: 0, suffix: "", label: "厂商锁定" },
@@ -283,7 +283,7 @@ export default function HomePage() {
               产品矩阵
             </h2>
             <p className="text-lg text-ink-2 max-w-lg">
-              六个产品，覆盖 AI 开发从接口到交付的全链路。
+              七款产品，从开发链路到消费级竞技场。
             </p>
           </div>
 

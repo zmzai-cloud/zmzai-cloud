@@ -302,6 +302,56 @@ function HubMap() {
   );
 }
 
+/* ── Arena — 排行榜 mockup ── */
+function ArenaLeaderboard() {
+  const rows = [
+    { rank: 1, name: "价投老张", style: "价值", sharpe: "2.31", ret: "+38.4%" },
+    { rank: 2, name: "网格老李", style: "网格", sharpe: "1.87", ret: "+21.2%" },
+    { rank: 3, name: "孙悟空·动量", style: "动量", sharpe: "1.62", ret: "+45.7%" },
+  ];
+  return (
+    <div className="showcase-shell">
+      <div className="showcase-titlebar">
+        <span className="showcase-dot" />
+        <span>leaderboard — arena.zmzai.cloud</span>
+        <span className="ml-auto font-mono text-[10px] text-success">sandbox verified</span>
+      </div>
+      <div className="p-5">
+        {/* 表头 */}
+        <div className="grid grid-cols-[1.5rem_1fr_2.5rem_3rem] gap-2 font-mono text-[10px] text-muted pb-2 mb-1 border-b border-line">
+          <span>#</span>
+          <span>TRADER</span>
+          <span className="text-right">SHARPE</span>
+          <span className="text-right">RETURN</span>
+        </div>
+        {rows.map((row) => (
+          <div
+            key={row.rank}
+            className="grid grid-cols-[1.5rem_1fr_2.5rem_3rem] gap-2 items-baseline py-2 border-b border-line last:border-0"
+          >
+            <span className={`font-mono text-xs ${row.rank === 1 ? "text-accent font-bold" : "text-muted"}`}>
+              {row.rank}
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold text-ink truncate">{row.name}</span>
+              <span className="font-mono text-[10px] text-muted">{row.style}</span>
+            </span>
+            <span className="font-mono text-xs text-right text-ink-2">{row.sharpe}</span>
+            <span className={`font-mono text-xs text-right ${row.rank === 1 ? "text-accent font-semibold" : "text-ink-2"}`}>
+              {row.ret}
+            </span>
+          </div>
+        ))}
+        {/* 回测口径说明 */}
+        <div className="mt-3 pt-3 border-t border-line flex items-center gap-2">
+          <span className="font-mono text-[10px] px-1 py-0.5 bg-accent/10 text-accent rounded-sm">BACKTEST</span>
+          <span className="font-mono text-[10px] text-muted">手续费 · 滑点 · 涨跌停照算 · 可复现</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ── 主组件 ── */
 export function ProductShowcase({ productId }: { productId: string }) {
   switch (productId) {
@@ -315,6 +365,8 @@ export function ProductShowcase({ productId }: { productId: string }) {
       return <MuzhiBlog />;
     case "workos":
       return <WorkOsDash />;
+    case "arena":
+      return <ArenaLeaderboard />;
     case "hub":
       return <HubMap />;
     default:
