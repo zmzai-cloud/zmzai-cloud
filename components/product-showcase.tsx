@@ -3,13 +3,12 @@
 /**
  * ProductShowcase — 每个产品独立的视觉展示组件。
  * 不再用统一模板，每个产品有自己的视觉语言：
- * - Margin: API 调用 mockup（relay.zmzai.cloud）
- * - Plate: 终端 mockup（sandbox.zmzai.cloud）
- * - Quill: 任务流节点
+ * - Relay: API 调用 mockup（relay.zmzai.cloud）
+ * - Sandbox: 终端 mockup（sandbox.zmzai.cloud）
  * - Muzhi: 博客卡片
- * - Index: 仪表盘 widget（workos.zmzai.cloud）
- * - Tome: 记忆卷帙 / Data: 行情报价 / Colophon: 排行榜 / Lectern: 桌面工作台
- * - Folio: 产品地图
+ * - WorkOS: 仪表盘 widget（workos.zmzai.cloud）
+ * - Memory: 长期记忆 / Data: 行情报价 / Arena: 排行榜 / ZMZAI Code: 桌面工作台
+ * - ZMZAI: 产品地图
  */
 
 /* ── Relay — API 调用 mockup ── */
@@ -206,17 +205,17 @@ function WorkOsDash() {
 /* ── Hub — 产品地图 ─ */
 function HubMap() {
   const items = [
-    { name: "Muzhi", x: 50, y: 12 },
-    { name: "Plate", x: 12, y: 42 },
-    { name: "Margin", x: 88, y: 42 },
+    { name: "Memory", x: 50, y: 12 },
+    { name: "Sandbox", x: 12, y: 42 },
+    { name: "Relay", x: 88, y: 42 },
     { name: "WorkOS", x: 22, y: 82 },
-    { name: "Code", x: 78, y: 82 },
+    { name: "ZMZAI Code", x: 78, y: 82 },
   ];
   return (
     <div className="relative w-full h-[260px]">
       {/* 中心 Hub */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full border-2 border-accent flex items-center justify-center bg-bg z-10">
-        <span className="font-mono text-[11px] text-accent font-bold">Folio</span>
+        <span className="font-mono text-[11px] text-accent font-bold">ZMZAI</span>
       </div>
       {/* 连接线 */}
       <svg
@@ -300,8 +299,8 @@ function ArenaLeaderboard() {
   );
 }
 
-/* ── Tome — 记忆卷帙 mockup ── */
-function TomeMemory() {
+/* ── Memory — 长期记忆 mockup ── */
+function MemoryOverview() {
   const entries = [
     { title: "偏好：代码注释用中文", book: "工程习惯", date: "09-12" },
     { title: "zmzai 部署管线：方案 A 秒切", book: "基础设施", date: "09-04" },
@@ -378,15 +377,15 @@ function DataQuotes() {
   );
 }
 
-/* ── Lectern — 桌面工作台 mockup ── */
-function LecternDesktop() {
+/* ── ZMZAI Code — 桌面工作台 mockup ── */
+function CodeDesktop() {
   return (
     <div className="showcase-shell">
       <div className="showcase-titlebar">
         <span className="showcase-dot" />
         <span className="showcase-dot" />
         <span className="showcase-dot" />
-        <span className="ml-2">lectern — local agent loop</span>
+        <span className="ml-2">ZMZAI Code · 本地任务</span>
         <span className="ml-auto font-mono text-[10px] text-success">● running</span>
       </div>
       <div className="showcase-code">
@@ -424,13 +423,13 @@ export function ProductShowcase({ productId }: { productId: string }) {
     case "workos":
       return <WorkOsDash />;
     case "memory":
-      return <TomeMemory />;
+      return <MemoryOverview />;
     case "data":
       return <DataQuotes />;
     case "arena":
       return <ArenaLeaderboard />;
     case "lectern":
-      return <LecternDesktop />;
+      return <CodeDesktop />;
     case "hub":
       return <HubMap />;
     default:

@@ -179,29 +179,20 @@ zmzai.cloud                ← 主站：品牌首页 + 产品索引
   明显是一家人。
 - 域名用子域：`[x].zmzai.cloud`。子域对应独立部署。
 
-## 6.5 产品命名（书写系列 · 2026-08-30 定案）
+## 6.5 产品命名
 
-一页纸从写到印到装订到落款的完整过程，对应产品从执行到记录到归档的全链路。
-全部为真实英文出版术语——开发者零学习成本（log / index / plate 在代码语境里本就有意义），
-无中式印章元素。
+官网、账号页、浏览器标签、导航和使用指南统一使用产品原名。浏览器标题以产品名开头，再用简短的中文说明用途或当前页面。
 
-| 对外名 | 产品 | 域名（第二阶段） | 隐喻 |
-|---|---|---|---|
-| **Folio** | 门户 · Cloud | zmzai.cloud | 对开本首页——账户、工作区、入口 |
-| **Quill** | Agent 工作台 | quill.zmzai.cloud | 执笔者 |
-| **Margin** | 模型中继 | margin.zmzai.cloud | 页边通道——批注与传递 |
-| **Plate** | 代码沙箱 | plate.zmzai.cloud | 印版——隔离试跑，跑完即焚 |
-| **Index** | 收件箱 · WorkOS | index.zmzai.cloud | 目录——今日视图 |
-| **Tome** | 记忆中心 | tome.zmzai.cloud | 卷帙——装订成册的长期记忆 |
+| 显示名称 | 浏览器标题示例 | 入口 |
+| --- | --- | --- |
+| ZMZAI | ZMZAI · 知末智云 | zmzai.cloud |
+| WorkOS | WorkOS · 个人 AI 工作空间 | workos.zmzai.cloud |
+| ZMZAI Code | ZMZAI Code · 编程工作台 | lectern.zmzai.cloud |
+| Relay | Relay · 模型网关 | relay.zmzai.cloud |
+| Sandbox | Sandbox · 代码沙箱 | sandbox.zmzai.cloud |
+| Memory | Memory · 长期记忆 | memory.zmzai.cloud |
 
-**命名与视觉同源**：纯白底 = Folio 的纸，墨骨 = Quill 的墨，Serif 标题 = Tome 的字。
-名字解释视觉、视觉解释名字——这是品牌最难得的自洽，改动任一侧都要回看另一侧。
-
-**规则**
-- 技术标识（仓库名 / 包名 @zmzai/* / pm2 进程名 / deploy-targets）与品牌名是两套系统；
-  品牌名只出现在用户看得见的地方（页面标题、导航子标、文档、对外沟通）。
-- 新产品命名：从出版/书写词表里取，且必须能回答"它在这页纸的哪个位置"。
-- 第一阶段只改呈现层（已完成）；第二阶段配 DNS 子域并 301 旧域（待排期）。
+执行服务在 WorkOS 内提供任务能力。历史域名、仓库标识、API 路径和部署服务名独立维护，界面直接展示用户熟悉的产品名。
 
 ## 7. 品牌戒律（写代码时遵守）
 

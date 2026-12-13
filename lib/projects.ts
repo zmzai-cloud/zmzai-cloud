@@ -7,7 +7,7 @@ export interface ProductLine {
   letter: string;
   /** 中文注记（两字，展示于字母旁） */
   hanzi: string;
-  /** 对外产品名（书写系列） */
+  /** 对外产品名 */
   name: string;
   /** 一句话 */
   tagline: string;
@@ -23,60 +23,60 @@ export interface ProductLine {
 export const allProducts: ProductLine[] = [
   {
     id: "hub",
-    letter: "F",
+    letter: "Z",
     hanzi: "枢纽",
-    name: "Folio",
-    tagline: "zmzai.cloud 门户与产品索引",
+    name: "ZMZAI",
+    tagline: "知末智云官网",
     description:
-      "你正在看的这个枢纽站：品牌首页 + 产品索引 + 工作区，所有子产品的统一入口。对开本——一页摊开整个产品系统。",
+      "查看产品目录、打开工作区，管理账号和常用入口。",
     status: "live",
     href: "https://zmzai.cloud",
     supportsReturnUrl: false,
   },
   {
     id: "relay",
-    letter: "M",
+    letter: "R",
     hanzi: "中继",
-    name: "Margin",
-    tagline: "OpenAI 兼容的统一模型 API 入口",
+    name: "Relay",
+    tagline: "统一模型 API 网关",
     description:
-      "多模型路由与 API 网关：统一接入、鉴权、计费与故障转移，换一个 base_url 用上所有主流模型。页边通道——批注与传递。",
+      "通过兼容 OpenAI 的 API 调用模型，管理密钥、渠道、用量和费用。",
     status: "live",
     href: "https://relay.zmzai.cloud",
     supportsReturnUrl: false,
   },
   {
     id: "sandbox",
-    letter: "P",
+    letter: "S",
     hanzi: "沙箱",
-    name: "Plate",
-    tagline: "代码执行与 Agent 实验的沙箱",
+    name: "Sandbox",
+    tagline: "隔离的代码执行环境",
     description:
-      "每个任务独立容器：CPU、内存、网络与超时全程受限，跑完即焚不留残留。印版——隔离试跑，一次成型。",
+      "在独立容器中运行代码，管理资源限制、查看运行记录和输出。",
     status: "live",
     href: "https://sandbox.zmzai.cloud",
     supportsReturnUrl: false,
   },
   {
     id: "workos",
-    letter: "I",
+    letter: "W",
     hanzi: "工作台",
     name: "WorkOS",
     tagline: "个人 AI 工作空间",
     description:
-      "在同一个工作空间里整理想法、研究问题、执行任务，把结果留在项目、笔记和待办里。",
+      "与 AI 对话、研究问题、执行任务，将成果保存为笔记和待办。",
     status: "live",
     href: "https://workos.zmzai.cloud",
     supportsReturnUrl: false,
   },
   {
     id: "memory",
-    letter: "T",
+    letter: "M",
     hanzi: "记忆",
-    name: "Tome",
-    tagline: "装订成册的长期记忆中心",
+    name: "Memory",
+    tagline: "长期记忆中心",
     description:
-      "跨会话的智能体记忆：经验、偏好与项目上下文装订成册，需要时翻回。卷帙——越用越厚的那一本。",
+      "管理跨会话保存的偏好、经验和项目上下文，搜索和核对已记录的内容。",
     status: "live",
     href: "https://memory.zmzai.cloud",
     supportsReturnUrl: false,
