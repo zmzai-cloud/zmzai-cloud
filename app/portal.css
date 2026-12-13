@@ -1,0 +1,114 @@
+/* 主站的夜色仅用于首页，账户页保留明亮的表单界面。 */
+body:has(.orbit) {
+  --spark: #ff9160;
+  --chalk: #f9f7f3;
+  --fog: #afafbb;
+  --divider: #ffffff26;
+  --spread: min(87%, 1320px);
+  color: var(--chalk);
+  background: #101013;
+  font-family: "PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body:has(.orbit) :focus-visible { outline-color: var(--spark); outline-offset: 5px; }
+body:has(.orbit) ::selection { color: #121214; background: #ffb597; }
+main.page-shell:has(.orbit) { width: 100%; padding: 0; }
+.orbit { overflow: clip; }
+.orbit-nav, .orbit-brand, .orbit-nav nav, .orbit-copy div, .orbit-links,
+.orbit-product, .orbit-index strong, .orbit summary { display: flex; align-items: center; }
+.orbit-nav, .orbit-hero, .orbit-index, .orbit-section, body:has(.orbit) > footer .page-shell {
+  width: var(--spread); margin-inline: auto;
+}
+.orbit-nav { justify-content: space-between; height: 88px; gap: 24px; position: relative; z-index: 1; }
+.orbit-brand { gap: 10px; font: 700 25px Arial,sans-serif; letter-spacing: -.06em; }
+.orbit-brand > *,body:has(.orbit) > footer img { filter: grayscale(1) brightness(0) invert(1); }
+.orbit-nav nav { gap: clamp(18px,2.5vw,44px); font-size: 14px; color: #dbdbdf; }
+.orbit-nav button { border: 1px solid #ffffff50; padding: 8px 18px; border-radius: 999px; font-size: 14px; cursor: pointer; }
+.orbit-nav button:hover { border-color: var(--spark); }
+.orbit a:hover, .orbit-nav a:hover, .orbit summary:hover { color: var(--spark); }
+.orbit-hero { position: relative; min-height: clamp(565px,45vw,720px); display: flex; align-items: center; isolation:isolate; }
+.orbit-copy { padding: 62px 0 80px; }
+.orbit-copy h1 { font-size: clamp(48px,5.25vw,83px); font-weight: 600; line-height: 1.2; letter-spacing: -.06em; }
+.orbit-copy h1 span, .orbit-kicker { color: var(--spark); }
+.orbit-copy p { color:#bfbfc8; font-size: clamp(16px,1.35vw,21px); line-height: 1.85; margin: 27px 0 38px; }
+.orbit-copy div { gap: 32px; font-size: 16px; font-weight: 550; }
+.orbit-copy a:first-child { background: #ff976b; color:#1f1209; padding: 13px 26px; border-radius: 100px; }
+.orbit-copy a:first-child:hover { background: #ffb896; }
+.orbit-art {
+  position: absolute; width: 57%; right: -4%; top: 50%; transform: translateY(-50%);
+  z-index:-1; pointer-events:none;
+  aspect-ratio: 1;
+  background: url(/orbit.svg) center/contain no-repeat, radial-gradient(closest-side,#e5451721,transparent);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .orbit-art { animation: orbit-in 1.3s cubic-bezier(.2,.6,.2,1); }
+  @keyframes orbit-in { from { transform: translateY(-50%) rotate(-18deg) scale(.89); opacity:.35; } }
+}
+.orbit-index { display:grid; grid-template-columns: repeat(3,1fr); padding-block: 31px; border-block: 1px solid var(--divider); }
+.orbit-index a { padding-inline: 9%; border-left: 1px solid var(--divider); }
+.orbit-index a:first-child { border: 0; padding-left: 0; }
+.orbit-index a:last-child { padding-right:0; }
+.orbit-index strong { font: 600 24px Arial,sans-serif; justify-content:space-between; letter-spacing: -.035em; }
+.orbit-index strong span { font: 22px sans-serif; color:var(--spark); }
+.orbit-index p { color:var(--fog); font-size: 15px; margin-top: 9px; }
+.orbit-section { padding-top: clamp(84px,9vw,150px); }
+.orbit-kicker { font-size: 15px; font-weight:550; }
+.orbit-section h2 { font-size: clamp(30px,3.2vw,52px); font-weight: 600; letter-spacing: -.045em; line-height:1.3; margin: 16px 0 48px; }
+.orbit-story { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8%; }
+.orbit-story button, .orbit-example { text-align: left; }
+.orbit-story button { display:flex; width:100%; gap: 24px; align-items: center; padding: 26px 0; font-size: 22px; color:var(--fog); border-top: 1px solid var(--divider); cursor: pointer; }
+.orbit-story button span { font-size: 16px; margin-left: auto; }
+.orbit-story button small { font: 14px monospace; }
+.orbit-story button[aria-pressed=true] { color:var(--spark); border-color:var(--spark); }
+.orbit-example { background:#1b1b20; padding:36px; border-radius: 18px; font-size:18px; min-width:0; }
+.orbit-example pre { display:grid; margin: 24px 0; color:#c0c0ca; font: 15px/2 "SF Mono", Menlo, monospace; white-space:pre-wrap; overflow-wrap:anywhere; min-height:120px; }
+.orbit-example [data-tone="−"] { color:#ff9586; }
+.orbit-example [data-tone="+"],.orbit-example [data-tone="✓"] { color:#9be2aa; }
+.orbit-example a,.orbit-links {font-size: 15px; color: var(--spark); }
+.orbit-product, .orbit summary { border-top: 1px solid var(--divider); padding: 22px 0; cursor:pointer; font-size:20px; }
+.orbit-product strong { width: 30%; font: 600 22px Arial,sans-serif; }
+.orbit-product span { color:var(--fog); font-size: 16px; }
+.orbit-product small, .orbit summary:after { margin-left:auto; color:var(--spark); }
+.orbit summary { list-style:none; }
+.orbit summary::-webkit-details-marker { display:none; }
+.orbit summary:after { content:"+"; padding-left:12px; }
+.orbit details[open] summary:after { content:"−"; }
+.orbit details p { color: var(--fog); max-width: 660px; margin-bottom: 26px; line-height:1.85; }
+.orbit-links { flex-wrap:wrap; gap:24px; margin-top: 48px; }
+body:has(.orbit) > footer { border-color: var(--divider); color:var(--fog); }
+body:has(.orbit) > footer p { color:var(--fog); }
+@media(max-width: 850px) {
+  .orbit-nav { height:auto; flex-wrap:wrap; padding: 22px 0; gap: 18px; }
+  .orbit-nav nav { width:100%; order: 3; flex-wrap:wrap; gap:12px 18px; font-size:13px; }
+  .orbit-copy h1 { font-size: 5.6vw; }
+  .orbit-copy p { font-size: 15px; }
+  .orbit-copy div { font-size: 14px; gap:18px; }
+  .orbit-copy a:first-child { padding:12px 19px; }
+  .orbit-hero { min-height:430px; }
+  .orbit-art { width:52%; right:-6%; }
+  .orbit-story { grid-template-columns: 1fr; gap:20px; }
+  .orbit-index strong { font-size: 19px; }
+}
+@media(max-width: 680px) {
+  body:has(.orbit) { --spread: 89%; }
+  .orbit-nav nav { justify-content:space-between; gap:8px; }
+  .orbit-nav nav a { font-size: clamp(11px,3vw,14px); }
+  .orbit-nav nav a { white-space:nowrap; }
+  .orbit-hero { flex-direction:column; align-items:stretch; }
+  .orbit-copy { padding: 45px 0 0; }
+  .orbit-copy h1 { font-size: clamp(35px,10vw,54px); }
+  .orbit-copy p { margin:20px 0 26px; font-size:clamp(13px,3.8vw,17px); }
+  .orbit-art { width: 102%; position:relative; right:0; top:auto; transform:none; animation:none; align-self:center; }
+  .orbit-index { display:block; padding:0; border-top:0; }
+  .orbit-index a { display:block; padding:24px 0; border-left:none; border-top:1px solid var(--divider); }
+  .orbit-index a:first-child { border-top:1px solid var(--divider); }
+  .orbit-index strong { font-size:22px; }
+  .orbit-example { padding:22px; font-size:16px; }
+  .orbit-example pre { font-size:13px; }
+  .orbit-story button { font-size:18px; padding:16px 0; gap:13px; }
+  .orbit-product { display:grid; grid-template-columns:1fr auto; gap:6px; }
+  .orbit-product strong { width:auto; }
+  .orbit-product span { grid-row:2; grid-column:span 2; font-size:14px; }
+  .orbit summary { font-size:17px; }
+  .orbit-links { gap:18px; }
+}

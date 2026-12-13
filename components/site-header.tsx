@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { Button, NavShell, navItemClass } from "@zmzai/theme";
+import { Logo, Button, NavShell, navItemClass } from "@zmzai/theme";
 
 const AUTH_URL = process.env.NEXT_PUBLIC_AUTH_URL ?? "https://auth.zmzai.cloud";
 
@@ -19,6 +19,23 @@ function workspaceUrl(): string {
  */
 export function SiteHeader({ isAuthenticated = false }: { isAuthenticated?: boolean }) {
   const pathname = usePathname() ?? "/";
+
+  if (pathname === "/") {
+    return (
+      <header className="orbit-nav">
+        <a className="orbit-brand" href="/"><Logo size={36}/>ZMZAI</a>
+        <nav aria-label="主导航">
+          <a href="#products">产品</a><a href="#workflow">工作流</a><a href="#faq">常见问题</a>
+          <a href="/projects">项目</a><a href="https://muzhi.zmzai.cloud">博客 ↗</a>
+          <a href="https://github.com/zmzai-cloud">GitHub ↗</a>
+        </nav>
+        <button onClick={() => window.location.assign(isAuthenticated ? workspaceUrl() :
+          `${AUTH_URL}/login?next=${encodeURIComponent(workspaceUrl())}`)}>
+          {isAuthenticated ? "进入工作台" : "登录"}　↗
+        </button>
+      </header>
+    );
+  }
 
   return (
     <NavShell
