@@ -1,9 +1,3 @@
-/**
- * zmzai.cloud 产品矩阵 — 书写系列命名（BRAND.md §6.5，2026-08-30 定案）。
- * 一页纸从写到印到装订到落款：Quill 执笔、Margin 页边、Plate 印版、
- * Index 目录、Tome 卷帙、Colophon 落款。域名用全词子域（旧单字母 308 跳转）。
- */
-
 export type ProductStatus = "live" | "building" | "planned";
 
 export interface ProductLine {
@@ -40,18 +34,6 @@ export const allProducts: ProductLine[] = [
     supportsReturnUrl: false,
   },
   {
-    id: "agent",
-    letter: "Q",
-    hanzi: "执笔",
-    name: "Quill",
-    tagline: "从一句目标开始完成真实任务",
-    description:
-      "Chat-first 通用智能体：从对话开始，持续执行、审批、恢复，交付可预览或下载的成果。执笔者——替你落笔的那一支。",
-    status: "live",
-    href: "https://agent.zmzai.cloud",
-    supportsReturnUrl: false,
-  },
-  {
     id: "relay",
     letter: "M",
     hanzi: "中继",
@@ -80,10 +62,10 @@ export const allProducts: ProductLine[] = [
     letter: "I",
     hanzi: "工作台",
     name: "WorkOS",
-    tagline: "AI 时代的个人工作台",
+    tagline: "个人 AI 工作空间",
     description:
-      "在同一处搜索笔记、找回对话，查看待确认的任务和下一步。",
-    status: "building",
+      "在同一个工作空间里整理想法、研究问题、执行任务，把结果留在项目、笔记和待办里。",
+    status: "live",
     href: "https://workos.zmzai.cloud",
     supportsReturnUrl: false,
   },

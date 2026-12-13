@@ -113,59 +113,6 @@ function SandboxTerminal() {
   );
 }
 
-/* ── Agent — 任务流节点 ── */
-function AgentFlow() {
-  return (
-    <div className="showcase-shell">
-      <div className="showcase-titlebar">
-        <span className="showcase-dot" />
-        <span>Task Pipeline</span>
-        <span className="ml-auto font-mono text-[10px] text-live">● executing</span>
-      </div>
-      <div className="p-5 flex flex-col gap-3">
-        {[
-          { label: "Analyze", status: "done", detail: "3 files scanned" },
-          { label: "Plan", status: "done", detail: "5 steps generated" },
-          { label: "Execute", status: "active", detail: "Running step 3/5" },
-          { label: "Review", status: "pending", detail: "Waiting" },
-        ].map((step, i) => (
-          <div key={step.label} className="flex items-center gap-3">
-            <div
-              className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-mono border shrink-0 ${
-                step.status === "done"
-                  ? "border-success text-success bg-success/5"
-                  : step.status === "active"
-                    ? "border-live text-live bg-live/10"
-                    : "border-line text-muted"
-              }`}
-            >
-              {step.status === "done" ? "✓" : i + 1}
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className={`font-mono text-xs ${
-                step.status === "done" ? "text-success" :
-                step.status === "active" ? "text-live" : "text-muted"
-              }`}>
-                {step.label}
-              </div>
-              <div className="font-mono text-[10px] text-muted truncate">
-                {step.detail}
-              </div>
-            </div>
-            {step.status === "active" && (
-              <span className="flex gap-1 shrink-0">
-                <span className="w-1 h-1 rounded-full bg-live animate-pulse" />
-                <span className="w-1 h-1 rounded-full bg-live animate-pulse" style={{ animationDelay: "200ms" }} />
-                <span className="w-1 h-1 rounded-full bg-live animate-pulse" style={{ animationDelay: "400ms" }} />
-              </span>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /* ── Muzhi — 博客卡片 ── */
 function MuzhiBlog() {
   return (
@@ -262,8 +209,8 @@ function HubMap() {
     { name: "Muzhi", x: 50, y: 12 },
     { name: "Plate", x: 12, y: 42 },
     { name: "Margin", x: 88, y: 42 },
-    { name: "Quill", x: 22, y: 82 },
-    { name: "Index", x: 78, y: 82 },
+    { name: "WorkOS", x: 22, y: 82 },
+    { name: "Code", x: 78, y: 82 },
   ];
   return (
     <div className="relative w-full h-[260px]">
@@ -472,8 +419,6 @@ export function ProductShowcase({ productId }: { productId: string }) {
       return <RelayApi />;
     case "sandbox":
       return <SandboxTerminal />;
-    case "agent":
-      return <AgentFlow />;
     case "muzhi":
       return <MuzhiBlog />;
     case "workos":

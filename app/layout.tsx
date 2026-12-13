@@ -10,10 +10,10 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "ZMZAI · 知末智云",
-  description: "用 WorkOS 整理想法，让 Agent 执行任务，用 ZMZAI Code 在本地修改和验证代码。",
+  description: "用 WorkOS 整理想法、研究问题和执行任务，用 ZMZAI Code 在本地修改和验证代码。",
   openGraph: {
     title: "ZMZAI · 知末智云",
-    description: "用 WorkOS 整理想法，让 Agent 执行任务，用 ZMZAI Code 在本地修改和验证代码。",
+    description: "用 WorkOS 整理想法、研究问题和执行任务，用 ZMZAI Code 在本地修改和验证代码。",
     type: "website",
   },
 };

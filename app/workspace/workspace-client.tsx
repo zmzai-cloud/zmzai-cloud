@@ -15,11 +15,16 @@ function readHistory(userId: string, products: ProductLine[]): HistoryItem[] {
     const raw = localStorage.getItem(`zmzai-hub-recent:${userId}`);
     const parsed = JSON.parse(raw ?? "[]") as unknown;
     if (!Array.isArray(parsed)) return [];
-    const valid = parsed.filter((item): item is HistoryItem => {
+    const seen = new Set<string>();
+    const valid = parsed.map(item => item?.id === "agent" ? { ...item, id: "workos" } : item).filter((item): item is HistoryItem => {
       if (!item || typeof item !== "object") return false;
       const value = item as Partial<HistoryItem>;
       return typeof value.id === "string" && productMap.has(value.id) && typeof value.at === "string" && !Number.isNaN(Date.parse(value.at));
-    }).sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, HISTORY_LIMIT);
+    }).sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).filter(item => {
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    }).slice(0, HISTORY_LIMIT);
     localStorage.setItem(`zmzai-hub-recent:${userId}`, JSON.stringify(valid));
     return valid;
   } catch {
