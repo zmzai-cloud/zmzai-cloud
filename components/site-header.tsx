@@ -7,6 +7,9 @@ import { Logo, Button, NavShell, navItemClass } from "@zmzai/theme";
 
 const AUTH_URL = process.env.NEXT_PUBLIC_AUTH_URL ?? "https://auth.zmzai.cloud";
 
+const ECOSYSTEM_URL = "https://github.com/Ulanxx#ulanxx-生态";
+const GITHUB_URL = "https://github.com/zmzai-cloud";
+
 /** 工作台地址基于当前 origin，本地开发时不会误跳到生产环境 */
 function workspaceUrl(): string {
   return `${window.location.origin}/workspace`;
@@ -26,8 +29,8 @@ export function SiteHeader({ isAuthenticated = false }: { isAuthenticated?: bool
         <a className="orbit-brand" href="/"><Logo size={36}/>ZMZAI</a>
         <nav aria-label="主导航">
           <a href="#products">产品</a><a href="#workflow">工作流</a><a href="#faq">常见问题</a>
-          <a href="/projects">项目</a><a href="https://muzhi.zmzai.cloud">博客 ↗</a>
-          <a href="https://github.com/zmzai-cloud">GitHub ↗</a>
+          <a href="/projects">项目</a><a href={ECOSYSTEM_URL} aria-label="Ulanxx 生态">生态 ↗</a>
+          <a href={GITHUB_URL}>GitHub ↗</a>
         </nav>
         <button onClick={() => window.location.assign(isAuthenticated ? workspaceUrl() :
           `${AUTH_URL}/login?next=${encodeURIComponent(workspaceUrl())}`)}>
@@ -75,12 +78,10 @@ export function SiteHeader({ isAuthenticated = false }: { isAuthenticated?: bool
         { label: "产品", href: "/#products" },
         { label: "工作流", href: "/#workflow" },
         { label: "常见问题", href: "/#faq" },
-        { label: "博客", href: "https://muzhi.zmzai.cloud", external: true },
       ].map((item) => (
         <a
           key={item.label}
           href={item.href}
-          {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
           className={navItemClass(false)}
         >
           {item.label}
@@ -90,7 +91,16 @@ export function SiteHeader({ isAuthenticated = false }: { isAuthenticated?: bool
         项目
       </Link>
       <a
-        href="https://github.com/Ulanxx"
+        href={ECOSYSTEM_URL}
+        aria-label="Ulanxx 生态"
+        target="_blank"
+        rel="noreferrer"
+        className={navItemClass(false)}
+      >
+        生态
+      </a>
+      <a
+        href={GITHUB_URL}
         target="_blank"
         rel="noreferrer"
         className={navItemClass(false)}

@@ -82,30 +82,6 @@ export const allProducts: ProductLine[] = [
     supportsReturnUrl: false,
   },
   {
-    id: "data",
-    letter: "D",
-    hanzi: "行情",
-    name: "Data",
-    tagline: "统一行情服务（A股 + 加密）",
-    description:
-      "A股与加密货币的日线与实时报价统一服务，为 Quill、Colophon 供给行情数据，也开放 API 接入。",
-    status: "live",
-    href: "https://data.zmzai.cloud",
-    supportsReturnUrl: false,
-  },
-  {
-    id: "arena",
-    letter: "C",
-    hanzi: "竞技",
-    name: "Colophon",
-    tagline: "AI 交易员验证竞技场",
-    description:
-      "AI 交易策略在隔离沙箱真实回测，手续费滑点涨跌停照算。夏普排行、同行情对决、黑天鹅压测——每份业绩可复现、可审计，杜绝 PS 收益图。版本记——所有成绩的落款。",
-    status: "live",
-    href: "https://arena.zmzai.cloud",
-    supportsReturnUrl: false,
-  },
-  {
     id: "lectern",
     letter: "C",
     hanzi: "编程",
@@ -115,18 +91,6 @@ export const allProducts: ProductLine[] = [
       "打开本机项目，用自然语言描述任务，查看文件改动、命令输出与测试结果。",
     status: "live",
     href: "https://lectern.zmzai.cloud",
-    supportsReturnUrl: false,
-  },
-  {
-    id: "muzhi",
-    letter: "M",
-    hanzi: "牧之",
-    name: "Muzhi",
-    tagline: "牧之署名站的知识产品",
-    description:
-      "博客 + 付费知识体系。发布内容、注册、免费信任、支付或邀请码获得权益、安全观看与下载、保存进度、反馈改进——一条经过真实业务验证的闭环。",
-    status: "live",
-    href: "https://muzhi.zmzai.cloud",
     supportsReturnUrl: false,
   },
 ];

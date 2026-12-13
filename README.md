@@ -2,7 +2,7 @@
 
 `zmzai.cloud` 是 ZMZ AI 的产品矩阵主站。
 
-它是一个薄主站：负责品牌入口、项目索引、登录入口和工作区入口。真正的业务能力分布在各个子域服务里，例如 Muzhi、Relay、Sandbox、Agent 和 WorkOS。
+主站提供产品目录、登录和工作区入口。产品目录包含 WorkOS、ZMZAI Code、Relay、Sandbox 和 Memory。导航中的「生态」链接指向 [Ulanxx 生态](https://github.com/Ulanxx#ulanxx-生态)，个人项目由该页面统一介绍。
 
 ## 职责
 

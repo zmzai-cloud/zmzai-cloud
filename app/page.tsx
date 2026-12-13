@@ -8,9 +8,6 @@ const products = [
   ["relay", "Relay", "用一个 API 接入模型，查看用量与费用"],
   ["sandbox", "Sandbox", "在隔离环境中运行代码"],
   ["memory", "Memory", "管理跨会话使用的项目记忆"],
-  ["arena", "Arena", "比较不同交易策略的回测结果"],
-  ["data", "Data", "获取行情报价和历史数据"],
-  ["muzhi", "Muzhi", "阅读工程实践，学习搭建 Agent"],
 ].map(([id,name,task]) => {
   const product = allProducts.find(item => item.id === id);
   if (!product) throw new Error(`产品目录缺少 ${id}`);

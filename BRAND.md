@@ -140,7 +140,12 @@ line(88°) / surface(90°) 四个色相混用，是界面泛脏的根源，已�
 「牧之」两字方印只作为作者署名出现：muzhi 站 footer、文章与课程末尾。
 不参与主品牌视觉，不在导航栏出现。
 
-## 5. 产品矩阵 — z·m·z·a·i 逐字母体系
+## 5. 产品归属
+
+ZMZAI 的应用目录包含 WorkOS、ZMZAI Code、Relay、Sandbox 和 Memory。
+Arena、Data 和 Muzhi 归入 [Ulanxx 生态](https://github.com/Ulanxx#ulanxx-生态)。主站导航只提供一个「生态」链接，产品目录和工作台不单列这三个项目。共享子域或账号不决定产品归属。
+
+### 早期命名方式 — z·m·z·a·i 逐字母体系
 
 `zmzai` 是「知末 + AI」的合成词。**五个字母各挂一条产品线**，既是产品索引，
 又是品牌的拆解。子域用单字母：
@@ -152,7 +157,6 @@ line(88°) / surface(90°) 四个色相混用，是界面泛脏的根源，已�
 | `zmzai.cloud`（主站） | H | 枢纽 | Hub — 品牌首页与产品索引 |
 | `a.zmzai.cloud` | A | Agent | Agent — Agent 编排与工作流 |
 | `i.zmzai.cloud` | I | 工作台 | WorkOS — 一体化 AI 工作台 |
-| `muzhi.zmzai.cloud` | 牧 | 牧之 | 署名站 — 博客 + 付费知识体系 |
 
 这套结构把"品牌名就是产品矩阵"变成锚点：五个字母是品牌名的拆解，别人
 复制不了。
@@ -166,7 +170,6 @@ zmzai.cloud                ← 主站：品牌首页 + 产品索引
 ├── zmzai-sandbox          ← 受限代码执行层
 ├── zmzai-auth             ← 产品线单点登录
 ├── zmzai-workos           ← 一体化 AI 工作台
-├── muzhi                  ← 牧之署名站：博客 + 付费知识体系
 └── zmzai-db / zmzai-theme ← 共享数据模型与设计系统
 ```
 
@@ -190,8 +193,6 @@ zmzai.cloud                ← 主站：品牌首页 + 产品索引
 | **Plate** | 代码沙箱 | plate.zmzai.cloud | 印版——隔离试跑，跑完即焚 |
 | **Index** | 收件箱 · WorkOS | index.zmzai.cloud | 目录——今日视图 |
 | **Tome** | 记忆中心 | tome.zmzai.cloud | 卷帙——装订成册的长期记忆 |
-| **Colophon** | 投研竞技场 | colophon.zmzai.cloud | 版本记——排行与落款 |
-| muzhi | 内容站 | muzhi.zmzai.cloud | 保留现名 |
 
 **命名与视觉同源**：纯白底 = Folio 的纸，墨骨 = Quill 的墨，Serif 标题 = Tome 的字。
 名字解释视觉、视觉解释名字——这是品牌最难得的自洽，改动任一侧都要回看另一侧。
@@ -271,6 +272,6 @@ zmzai.cloud                ← 主站：品牌首页 + 产品索引
 
 - 视觉系统锁定文件：`@zmzai/theme` 包（Radix UI + framer-motion + Tailwind v4 + MiSans）。
 - tokens 源：各站 `app/globals.css` 的 `:root`（即 `tokens.css`）。
-- 产品矩阵数据：`lib/projects.ts`（z·m·z·a·i 逐字母体系）。
+- 产品目录数据见 `lib/projects.ts`，首页顺序和任务说明见 `app/page.tsx`。
 - 署名站：`muzhi`（部署于 muzhi.zmzai.cloud）。
 - 本文件版本：3，2026-08-25。
