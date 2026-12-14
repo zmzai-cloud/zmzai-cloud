@@ -90,7 +90,7 @@ export const allProducts: ProductLine[] = [
     description:
       "打开本机项目，用自然语言描述任务，查看文件改动、命令输出与测试结果。",
     status: "live",
-    href: "https://lectern.zmzai.cloud",
+    href: "https://code.zmzai.cloud",
     supportsReturnUrl: false,
   },
 ];

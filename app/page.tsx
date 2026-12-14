@@ -51,7 +51,7 @@ export default function HomePage() {
         <div className="orbit-links">
           <a href={auth+"/register"}>注册账号 ↗</a>
           <a href="https://relay.zmzai.cloud/docs">接口文档 ↗</a>
-          <a href="https://lectern.zmzai.cloud/download.html">下载 ZMZAI Code ↗</a>
+          <a href="https://code.zmzai.cloud/download.html">下载 ZMZAI Code ↗</a>
         </div>
       </section>
     </div>

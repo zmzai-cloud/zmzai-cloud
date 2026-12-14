@@ -187,7 +187,7 @@ zmzai.cloud                ← 主站：品牌首页 + 产品索引
 | --- | --- | --- |
 | ZMZAI | ZMZAI · 知末智云 | zmzai.cloud |
 | WorkOS | WorkOS · 个人 AI 工作空间 | workos.zmzai.cloud |
-| ZMZAI Code | ZMZAI Code · 编程工作台 | lectern.zmzai.cloud |
+| ZMZAI Code | ZMZAI Code · 编程工作台 | code.zmzai.cloud |
 | Relay | Relay · 模型网关 | relay.zmzai.cloud |
 | Sandbox | Sandbox · 代码沙箱 | sandbox.zmzai.cloud |
 | Memory | Memory · 长期记忆 | memory.zmzai.cloud |
