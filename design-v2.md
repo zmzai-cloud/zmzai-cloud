@@ -9,7 +9,7 @@
 交互光效。不靠颜色做层级——靠**字号、字重、留白**做层级。
 
 v1 的暖纸衬线是一套完整的"纸墨"语言，但它太安静了。工具类产品（Agent /
-Sandbox / Relay）需要冲击力和交互感，内容类产品（muzhi / cloud）也需要
+Sandbox / Relay）需要冲击力和交互感，内容类产品（Blog / cloud）也需要
 更现代的面孔。v2 用一套系统覆盖两类需求。
 
 ### Axes（三根轴）
@@ -376,7 +376,7 @@ v1 是 silent（几乎不动）。v2 允许有存在感的交互，但**克制**
 | 站 | 域名 | accent | 说明 |
 |----|------|--------|------|
 | cloud（hub） | zmzai.cloud | `#000000` 纯黑 | 母站，用默认纯黑 |
-| muzhi | muzhi.zmzai.cloud | `#000000` 纯黑 | 知识产品，同母站 |
+| Blog | blog.zmzai.cloud | `#000000` 纯黑 | 知识产品，同母站 |
 | relay | m.zmzai.cloud | `#2563EB` blue-600 | API 网关，蓝色暗示技术/连接 |
 | auth | auth.zmzai.cloud | `#000000` 纯黑 | SSO，中性安全 |
 | agent | a.zmzai.cloud | `#000000` 纯黑 | Agent 工作台 |
@@ -433,7 +433,7 @@ SVG 图标（三层堆叠线条 = layers/编排 语义）。
 ### Token 替换（机械替换）
 - [ ] 每站 `app/globals.css` 的 `@theme` 块替换为 v2 tokens
 - [ ] `design.md` 替换为 `design-v2.md`（或直接覆盖）
-- [ ] muzhi 的旧命名 `--page`/`--ink` → 新命名 `--color-bg`/`--color-ink`
+- [ ] Blog 的旧命名 `--page`/`--ink` → 新命名 `--color-bg`/`--color-ink`
 
 ### 组件替换
 - [ ] `components/seal.tsx` → `components/logo.tsx`（新 SVG mark）

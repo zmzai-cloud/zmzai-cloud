@@ -23,7 +23,7 @@
 
 `zmzai.cloud 知末智云` 是对这个问题的回答。它把"牧之"这个作者署名从 logo
 里拿出来，放回它该在的位置：**署名**。logo 主体交给 `zmzai` 这个可被占用的、
-罗马化的词；"牧之"作为署名，盖在 muzhi 站和每篇内容的末尾。像作者在书末
+罗马化的词；"牧之"作为署名，盖在 Blog 站和每篇内容的末尾。像作者在书末
 签字，而不是像 SaaS 在导航栏贴图标。
 
 ## 2. 名字的三层
@@ -31,7 +31,7 @@
 ```
 zmzai.cloud        ← 域名 / 枢纽身份（hub）
 └── 知末智云        ← 品牌 / 平台主体
-    └── 牧之        ← 作者署名（muzhi 站、文章落款）
+    └── 牧之        ← 作者署名（Blog 站、文章落款）
 ```
 
 - **`zmzai`** 是 handle，罗马化的、可被占用的词。它是「知末」拼音首字母
@@ -42,7 +42,7 @@ zmzai.cloud        ← 域名 / 枢纽身份（hub）
 - **`知末智云`** 是品牌全称，中文世界里的身份。知末——知其末梢，追到系统
   的末节；智云——智能在云端。四个字的拼音首字母 z·m·z·y 与产品矩阵的
   z·m·z·a·i 同源（末位是 AI）。Slogan：**知其末梢，智在云端。**
-- **`牧之`** 是作者署名。它出现在 muzhi 站、每篇内容末尾、方印里。它不当
+- **`牧之`** 是作者署名。它出现在 Blog 站、每篇内容末尾、方印里。它不当
   logo 主体——当 logo 主体就成了又一个方块字标。当署名，它就有作者权重。
 
 这三个词的层级关系本身就是品牌系统：枢纽（zmzai.cloud）承载品牌（知末智云）
@@ -137,13 +137,13 @@ line(88°) / surface(90°) 四个色相混用，是界面泛脏的根源，已�
 
 ### 4.4 署名 motif — 牧之方印
 
-「牧之」两字方印只作为作者署名出现：muzhi 站 footer、文章与课程末尾。
+「牧之」两字方印只作为作者署名出现：Blog 站 footer、文章与课程末尾。
 不参与主品牌视觉，不在导航栏出现。
 
 ## 5. 产品归属
 
 ZMZAI 的应用目录包含 WorkOS、ZMZAI Code、Relay、Sandbox 和 Memory。
-Arena、Data 和 Muzhi 归入 [Ulanxx 生态](https://github.com/Ulanxx#ulanxx-生态)。主站导航只提供一个「生态」链接，产品目录和工作台不单列这三个项目。共享子域或账号不决定产品归属。
+Arena、Data 和 Blog 归入 [Ulanxx 生态](https://github.com/Ulanxx#ulanxx-生态)。主站导航只提供一个「生态」链接，产品目录和工作台不单列这三个项目。共享子域或账号不决定产品归属。
 
 ### 早期命名方式 — z·m·z·a·i 逐字母体系
 
@@ -264,5 +264,5 @@ zmzai.cloud                ← 主站：品牌首页 + 产品索引
 - 视觉系统锁定文件：`@zmzai/theme` 包（Radix UI + framer-motion + Tailwind v4 + MiSans）。
 - tokens 源：各站 `app/globals.css` 的 `:root`（即 `tokens.css`）。
 - 产品目录数据见 `lib/projects.ts`，首页顺序和任务说明见 `app/page.tsx`。
-- 署名站：`muzhi`（部署于 muzhi.zmzai.cloud）。
+- 署名站：`blog`（部署于 blog.zmzai.cloud）。
 - 本文件版本：3，2026-08-25。

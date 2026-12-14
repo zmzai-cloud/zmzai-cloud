@@ -5,7 +5,7 @@
  * 不再用统一模板，每个产品有自己的视觉语言：
  * - Relay: API 调用 mockup（relay.zmzai.cloud）
  * - Sandbox: 终端 mockup（sandbox.zmzai.cloud）
- * - Muzhi: 博客卡片
+ * - Blog: 博客卡片
  * - WorkOS: 仪表盘 widget（workos.zmzai.cloud）
  * - Memory: 长期记忆 / Data: 行情报价 / Arena: 排行榜 / ZMZAI Code: 桌面工作台
  * - ZMZAI: 产品地图
@@ -112,13 +112,13 @@ function SandboxTerminal() {
   );
 }
 
-/* ── Muzhi — 博客卡片 ── */
-function MuzhiBlog() {
+/* ── Blog — 博客卡片 ── */
+function BlogShowcase() {
   return (
     <div className="showcase-shell">
       <div className="showcase-titlebar">
         <span className="showcase-dot" />
-        <span>muzhi.zmzai.cloud</span>
+        <span>blog.zmzai.cloud</span>
         <span className="ml-auto font-mono text-[10px] text-success">published</span>
       </div>
       <div className="p-5">
@@ -418,8 +418,8 @@ export function ProductShowcase({ productId }: { productId: string }) {
       return <RelayApi />;
     case "sandbox":
       return <SandboxTerminal />;
-    case "muzhi":
-      return <MuzhiBlog />;
+    case "blog":
+      return <BlogShowcase />;
     case "workos":
       return <WorkOsDash />;
     case "memory":
