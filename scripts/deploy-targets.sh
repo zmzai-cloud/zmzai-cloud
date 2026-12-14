@@ -8,7 +8,7 @@ DEPLOY_TARGETS=(
   "auth|zmzai-auth|3001|auth.zmzai.cloud"
   "relay|zmzai-relay|3002|relay.zmzai.cloud"
   "hub|zmzai-cloud|3013|zmzai.cloud"
-  "muzhi|muzhi|3014|muzhi.zmzai.cloud"
+  "blog|blog|3014|blog.zmzai.cloud"
   "sandbox|zmzai-sandbox|3010|sandbox.zmzai.cloud"
   "agent|zmzai-agent|3011|agent.zmzai.cloud"
   "workos|zmzai-workos|3012|workos.zmzai.cloud"

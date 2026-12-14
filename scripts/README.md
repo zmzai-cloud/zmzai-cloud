@@ -22,7 +22,7 @@ MongoDB 在本机（`127.0.0.1:27017`），CI/CD 用服务器 cron 定时拉取�
 
 ```bash
 # 单个应用（在服务器上）
-bash /opt/zmzai/scripts/deploy-app.sh muzhi
+bash /opt/zmzai/scripts/deploy-app.sh blog
 
 # 手动检查所有仓（触发一次 auto-deploy）
 su - runner -c "bash /opt/zmzai/scripts/auto-deploy.sh"
@@ -56,7 +56,7 @@ MONGO_URI="mongodb://127.0.0.1:27017" bash scripts/mongo-init.sh
 建首个 admin 用户：
 
 ```bash
-cd /opt/zmzai/muzhi
+cd /opt/zmzai/releases/blog/current
 pnpm create-admin -- --name Admin --email you@x.com --password <强密码>
 ```
 
@@ -85,7 +85,7 @@ bash scripts/mongo-migrate.sh dump
 | auth | 3001 | auth.zmzai.cloud | zmzai-auth |
 | relay | 3002 | relay.zmzai.cloud | zmzai-relay |
 | hub | 3013 | zmzai.cloud | zmzai-cloud |
-| muzhi | 3014 | muzhi.zmzai.cloud | muzhi |
+| blog | 3014 | blog.zmzai.cloud | blog |
 | sandbox | 3010 | sandbox.zmzai.cloud | zmzai-sandbox |
 | agent | 3011 | agent.zmzai.cloud | zmzai-agent |
 | workos | 3012 | workos.zmzai.cloud | zmzai-workos |

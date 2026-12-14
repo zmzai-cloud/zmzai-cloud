@@ -10,7 +10,7 @@ DB="${MONGO_DB:-muzhi_production}"
 echo "=== 初始化 MongoDB: $MONGO_URI / $DB ==="
 
 mongosh --quiet "$MONGO_URI/$DB" << 'JS'
-// 建集合（不存在才建）+ 关键索引。与 muzhi/relay 的 Mongoose 模型对齐。
+// 建集合（不存在才建）+ 关键索引。与 blog/relay 的 Mongoose 模型对齐。
 const cols = [
   "users","sessions","courses","series","coursechapters","coursematerials",
   "courseprogresses","products","orders","orderitems","paymentevents",
@@ -58,5 +58,5 @@ print("users: " + db.users.countDocuments());
 JS
 
 echo "=== 完成 ==="
-echo "库 $DB 已初始化。首个 admin 用户请用 muzhi 的 create-admin 脚本创建："
-echo "  cd /opt/zmzai/muzhi && pnpm create-admin -- --name Admin --email you@x.com --password <强密码>"
+echo "库 $DB 已初始化。首个 admin 用户请用 blog 的 create-admin 脚本创建："
+echo "  cd /opt/zmzai/releases/blog/current && pnpm create-admin -- --name Admin --email you@x.com --password <强密码>"
