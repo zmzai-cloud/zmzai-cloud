@@ -14,13 +14,29 @@ const products = [
   return { ...product, name, task };
 });
 const faq = [
-  ["我应该从哪个产品开始？","在 WorkOS 里选择对话、执行或研究。需要直接操作本机代码时，下载 ZMZAI Code。"],
+  ["我应该从哪个产品开始？","在 WorkOS 里选择对话、执行或研究。需要直接操作本机代码时，可以了解 ZMZAI Code。"],
   ["产品之间会自动共享我的项目吗？","工作流示例展示了在不同产品中的操作。你可以自行选择要带到下一步的内容，本地代码需要在 ZMZAI Code 中打开。"],
   ["我可以在自己的应用里接入模型吗？","可以。在 Relay 获取 API Key，按照接口文档配置兼容 OpenAI 的客户端。额度、计费和模型可用性以账户页面为准。"],
-  ["桌面端支持哪些设备？","目前提供适用于 Apple Silicon Mac 的调试版，尚未完成 Apple Developer ID 签名和公证。请先阅读下载页的安装说明。"],
+  ["桌面端支持哪些设备？","ZMZAI Code 适用于 Apple Silicon Mac。安装要求和发布状态请查看产品官网。"],
 ];
 
-export default function HomePage() {
+const downloadPage = "https://code.zmzai.cloud/download.html";
+export const revalidate = 300;
+
+async function hasCodeDownload() {
+  try {
+    const page = await fetch(downloadPage, {
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(2500),
+    });
+    return page.ok && (await page.text()).includes('href="https://github.com/zmzai-cloud/zmzai-code/releases/download/');
+  } catch {
+    return false;
+  }
+}
+
+export default async function HomePage() {
+  const available = await hasCodeDownload();
   return (
     <div className="orbit">
       <section className="orbit-hero">
@@ -40,8 +56,9 @@ export default function HomePage() {
       <section id="products" className="orbit-section">
         <span className="orbit-kicker">产品目录</span><h2>你今天想做什么？</h2>
         {products.map(({id,name,task,href,status}) => {
+          const label = id === "lectern" && !available ? "即将上线 " : status === "building" ? "内测 " : "";
           return <a className="orbit-product" key={id} href={href}>
-            <strong>{name}</strong><span>{task}</span><small>{status === "building" ? "内测 " : ""}↗</small>
+            <strong>{name}</strong><span>{task}</span><small>{label}↗</small>
           </a>;
         })}
       </section>
@@ -51,7 +68,7 @@ export default function HomePage() {
         <div className="orbit-links">
           <a href={auth+"/register"}>注册账号 ↗</a>
           <a href="https://relay.zmzai.cloud/docs">接口文档 ↗</a>
-          <a href="https://code.zmzai.cloud/download.html">下载 ZMZAI Code ↗</a>
+          <a href={downloadPage}>{available ? "下载 ZMZAI Code" : "ZMZAI Code 即将上线"} ↗</a>
         </div>
       </section>
     </div>
