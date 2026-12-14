@@ -64,13 +64,27 @@ pm2_start_release() { # $1=app $2=port $3=release_dir
   fi
 }
 
-# 健康检查：任何 HTTP 响应（含 4xx/5xx）都算存活，只有连不上才算失败。
-# 冷启动在 2 核小机上可能 15~30s，放宽到 8 次尝试（约 1 分钟内）。
-health_check() { # $1=port
-  local port="$1" i code
-  for i in 1 2 3 4 5 6 7 8; do
-    code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 4 "http://127.0.0.1:$port/" 2>/dev/null || true)"
-    [ -n "$code" ] && [ "$code" != "000" ] && return 0
+# Arena 启动时会预加载策略回测，实测可能超过 80 秒，等待就绪后再放行。
+# 其他站点沿用原有首页探测，收到 HTTP 响应即视为进程存活。
+health_check() { # $1=port $2=app
+  local port="$1" app="$2" i code attempts=8 path=/ ready=0
+  if [ "$app" = arena ]; then
+    attempts=20
+    path=/api/health
+  fi
+  for ((i=0; i<attempts; i++)); do
+    code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 4 "http://127.0.0.1:$port$path" 2>/dev/null || true)"
+    if [ "$app" = arena ]; then
+      # 避免刚开始监听、尚未加载完策略时的一次短暂成功。
+      if [ "$code" = 200 ]; then
+        [ "$ready" = 1 ] && return 0
+        ready=1
+      else
+        ready=0
+      fi
+    elif [ -n "$code" ] && [ "$code" != 000 ]; then
+      return 0
+    fi
     sleep 3
   done
   return 1
@@ -185,8 +199,8 @@ case "$cmd" in
 
     # 5. pm2 重启 + 健康检查（失败回滚）
     pm2_start_release "$app" "$port" "$rel_dir"
-    if health_check "$port"; then
-      log "健康检查通过（http://127.0.0.1:$port/）"
+    if health_check "$port" "$app"; then
+      log "健康检查通过（$app，端口 $port）"
       rm -f "$tarball"
       cleanup_releases "$app"
       log "=== 部署完成 $app@$sha → https://$domain ==="
