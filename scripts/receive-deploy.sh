@@ -161,7 +161,7 @@ case "$cmd" in
     [ -d "$rel_dir/.next" ] || fatal "包内缺少 .next（$rel_dir）"
     chown -R runner:runner "$rel_dir"
 
-    # 2. 环境变量：软链到 /opt/zmzai/envs 的权威副本（workos 无 env 文件则跳过）
+    # 2. 环境变量：软链到 /opt/zmzai/envs 的权威副本（无 env 文件则跳过）
     for envf in "$ENVS/$app"/.env*; do
       if [ -e "$envf" ]; then
         ln -sfn "$envf" "$rel_dir/$(basename "$envf")"

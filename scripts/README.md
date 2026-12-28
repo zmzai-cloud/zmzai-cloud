@@ -88,7 +88,6 @@ bash scripts/mongo-migrate.sh dump
 | blog | 3014 | blog.zmzai.cloud | blog |
 | sandbox | 3010 | sandbox.zmzai.cloud | zmzai-sandbox |
 | agent | 3011 | agent.zmzai.cloud | zmzai-agent |
-| workos | 3012 | workos.zmzai.cloud | zmzai-workos |
 
 Caddy 反代 `:443` → 各端口，自动签 TLS。PM2 管进程（runner 用户），
 开机自启（`pm2-runner` systemd 服务）。MongoDB 只监听 127.0.0.1。

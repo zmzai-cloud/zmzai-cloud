@@ -11,7 +11,6 @@ DEPLOY_TARGETS=(
   "blog|blog|3014|blog.zmzai.cloud"
   "sandbox|zmzai-sandbox|3010|sandbox.zmzai.cloud"
   "agent|zmzai-agent|3011|agent.zmzai.cloud"
-  "workos|zmzai-workos|3012|workos.zmzai.cloud"
   "arena|zmzai-arena|3000|arena.zmzai.cloud"
   "data|zmzai-data|3004|data.zmzai.cloud"
   "memory|zmzai-memory|3015|memory.zmzai.cloud"
