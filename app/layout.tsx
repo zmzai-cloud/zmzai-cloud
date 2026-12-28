@@ -9,12 +9,25 @@ import { getCurrentUser } from "@/providers/auth/session";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://zmzai.cloud"),
   title: "ZMZAI · 知末智云",
   description: "用 WorkOS 整理想法、研究问题和执行任务，用 ZMZAI Code 在本地修改和验证代码。",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "ZMZAI · 知末智云",
     description: "用 WorkOS 整理想法、研究问题和执行任务，用 ZMZAI Code 在本地修改和验证代码。",
+    url: "https://zmzai.cloud",
+    siteName: "ZMZAI · 知末智云",
     type: "website",
+    images: ["/icon.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ZMZAI · 知末智云",
+    description: "用 WorkOS 整理想法、研究问题和执行任务，用 ZMZAI Code 在本地修改和验证代码。",
+    images: ["/icon.png"],
   },
 };
 
