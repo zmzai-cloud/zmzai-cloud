@@ -1,32 +1,46 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
-import { allProducts, statusLabel } from "@/lib/projects";
+import { getLocale } from "@/lib/i18n";
+import { getLocalizedProducts, statusLabel } from "@/lib/projects";
 
-export const metadata = {
-  title: "ZMZAI · 产品目录",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return {
+    title: locale === "en" ? "ZMZAI · Product Directory" : "ZMZAI · 产品目录",
+  };
+}
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const locale = await getLocale();
+  const isEn = locale === "en";
+  const products = getLocalizedProducts(locale);
+
   return (
     <div className="flex flex-col gap-12">
       <header className="flex flex-col gap-4">
-        <p className="eyebrow">产品目录</p>
-        <h1 className="headline text-4xl">知末智云里的工程</h1>
+        <p className="eyebrow">{isEn ? "Directory" : "产品目录"}</p>
+        <h1 className="headline text-4xl">
+          {isEn ? "Products in ZMZAI" : "知末智云里的工程"}
+        </h1>
         <p className="max-w-2xl text-ink-2/80">
-          日常工作从 WorkOS 开始。对话、研究、任务执行和审批都在同一处完成。
-          本地开发用 ZMZAI Code，应用接入模型用 Relay。
+          {isEn
+            ? "Local-first open-source AI tools: Zheye for source-checked Markdown notes, ZMZAI Code for local repo editing, Memory for scoped agent recall, Relay for unified LLM APIs, and Sandbox for isolated code runs."
+            : "本地优先的开源 AI 工具：用折页 Zheye 管理带出处的本地知识库，用 ZMZAI Code 做本地开发，用 Memory 管理有出处的长期记忆，应用接入模型用 Relay，隔离执行用 Sandbox。"}
         </p>
       </header>
 
       <ol className="flex flex-col divide-y divide-line border-y-2 border-rule">
-        {allProducts.map((p) => (
+        {products.map((p) => (
           <li key={p.id} className="py-8">
-            <Link href={p.href} className="group grid grid-cols-[5rem_1fr] items-baseline gap-6">
-              <span className="flex items-baseline gap-3">
+            <Link href={p.href} className="group grid grid-cols-[5.5rem_1fr] items-baseline gap-6">
+              <span className="flex items-baseline gap-2.5">
                 <span className="font-mono text-3xl font-bold uppercase text-ink transition-colors group-hover:text-accent">
                   {p.letter}
                 </span>
-                <span className="font-serif text-lg text-muted">{p.hanzi}</span>
+                <span className={isEn ? "font-mono text-xs uppercase tracking-wider text-muted" : "font-serif text-lg text-muted"}>
+                  {p.badge}
+                </span>
               </span>
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -34,7 +48,7 @@ export default function ProjectsPage() {
                     {p.name}
                   </h2>
                   <span className="font-mono text-[0.625rem] uppercase tracking-widest text-muted">
-                    {statusLabel(p.status)}
+                    {statusLabel(p.status, locale)}
                   </span>
                   <span className="font-mono text-xs text-muted">
                     {p.href.replace(/^https?:\/\//, "")}

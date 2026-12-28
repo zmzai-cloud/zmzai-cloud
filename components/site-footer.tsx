@@ -1,6 +1,8 @@
 import { Logo } from "@zmzai/theme";
+import type { Locale } from "@/lib/i18n";
 
-export function SiteFooter() {
+export function SiteFooter({ locale = "zh" }: { locale?: Locale }) {
+  const isEn = locale === "en";
   return (
     <footer className="border-t border-line mt-24">
       <div className="page-shell flex flex-col gap-8 py-12 sm:flex-row sm:items-end sm:justify-between">
@@ -9,7 +11,7 @@ export function SiteFooter() {
           <p className="font-mono text-xs text-muted">
             zmzai.cloud
             <br />
-            知末智云的 AI 产品系统
+            {isEn ? "Local-first open-source AI tools" : "知末智云 · 本地优先的开源 AI 工具"}
           </p>
         </div>
         <p className="max-w-xs font-mono text-xs text-muted sm:text-right">

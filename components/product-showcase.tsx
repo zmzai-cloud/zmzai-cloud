@@ -6,7 +6,6 @@
  * - Relay: API 调用 mockup（relay.zmzai.cloud）
  * - Sandbox: 终端 mockup（sandbox.zmzai.cloud）
  * - Blog: 博客卡片
- * - WorkOS: 仪表盘 widget（workos.zmzai.cloud）
  * - Memory: 长期记忆 / Data: 行情报价 / Arena: 排行榜 / ZMZAI Code: 桌面工作台
  * - ZMZAI: 产品地图
  */
@@ -156,59 +155,13 @@ function BlogShowcase() {
   );
 }
 
-/* ── WorkOS — 仪表盘 widget ── */
-function WorkOsDash() {
-  return (
-    <div className="showcase-shell">
-      <div className="showcase-titlebar">
-        <span className="showcase-dot" />
-        <span>WorkOS Dashboard</span>
-      </div>
-      <div className="p-5 flex flex-col gap-4">
-        <div className="flex gap-3">
-          <div className="flex-1 p-4 border border-line">
-            <div className="font-mono text-[10px] text-muted mb-1">任务</div>
-            <div className="text-xl font-semibold">12</div>
-          </div>
-          <div className="flex-1 p-4 border border-line">
-            <div className="font-mono text-[10px] text-muted mb-1">项目</div>
-            <div className="text-xl font-semibold">4</div>
-          </div>
-        </div>
-        <div className="p-4 border border-line">
-          <div className="font-mono text-[10px] text-muted mb-2">今日进度</div>
-          <div className="h-2.5 bg-surface rounded-full overflow-hidden">
-            <div
-              className="h-full bg-accent rounded-full"
-              style={{ width: "68%" }}
-            />
-          </div>
-          <div className="font-mono text-[10px] text-muted mt-1.5">68%</div>
-        </div>
-        <div className="p-4 border border-line">
-          <div className="font-mono text-[10px] text-muted mb-3">最近活动</div>
-          {["完成文章发布", "更新 API 配置", "创建新项目"].map((item) => (
-            <div
-              key={item}
-              className="flex items-center gap-2 text-xs py-1.5 text-ink-2"
-            >
-              <span className="w-1 h-1 rounded-full bg-success shrink-0" />
-              {item}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ── Hub — 产品地图 ─ */
 function HubMap() {
   const items = [
-    { name: "Memory", x: 50, y: 12 },
+    { name: "Zheye", x: 50, y: 12 },
     { name: "Sandbox", x: 12, y: 42 },
     { name: "Relay", x: 88, y: 42 },
-    { name: "WorkOS", x: 22, y: 82 },
+    { name: "Memory", x: 22, y: 82 },
     { name: "ZMZAI Code", x: 78, y: 82 },
   ];
   return (
@@ -420,8 +373,6 @@ export function ProductShowcase({ productId }: { productId: string }) {
       return <SandboxTerminal />;
     case "blog":
       return <BlogShowcase />;
-    case "workos":
-      return <WorkOsDash />;
     case "memory":
       return <MemoryOverview />;
     case "data":

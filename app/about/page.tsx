@@ -1,10 +1,61 @@
+import type { Metadata } from "next";
 import { Logo } from "@zmzai/theme";
+import { getLocale } from "@/lib/i18n";
 
-export const metadata = {
-  title: "为什么 · zmzai.cloud",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return {
+    title: locale === "en" ? "Why · zmzai.cloud" : "为什么 · zmzai.cloud",
+  };
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const locale = await getLocale();
+  const isEn = locale === "en";
+
+  if (isEn) {
+    return (
+      <article className="flex flex-col gap-8">
+        <p className="eyebrow">Stance · Anti-AI-Slop</p>
+        <h1 className="headline max-w-2xl text-4xl">
+          Why not just another AI site
+        </h1>
+
+        <div className="flex flex-col gap-6 max-w-2xl text-ink-2">
+          <p>
+            Open a typical AI landing page and you immediately recognize the fingerprint:
+            purple gradient hero, Inter from headline to body, four identical icon-box
+            feature cards, centered slogans, and neon green or indigo accents. It looks like
+            it had a prompt, not an author.
+          </p>
+          <p>
+            Early prototypes of <code className="font-mono text-accent">mdldm knowledge kit</code>{" "}
+            started down a similar path—right intentions, wrong surface—making it blend into
+            ten thousand interchangeable AI sites at first glance.
+          </p>
+          <p>
+            <code className="font-mono">zmzai.cloud</code> takes a different approach:
+            <code className="font-mono">zmzai</code> stands as the brand mark, while{" "}
+            &ldquo;Muzhi&rdquo; sits quietly in the corner as an author signature—like signing
+            a book at the colophon, rather than slapping a SaaS badge onto a navbar.
+          </p>
+        </div>
+
+        <div className="rule-top mt-8 flex flex-col gap-6 pt-12 sm:flex-row sm:items-start sm:gap-12">
+          <Logo size={56} />
+          <div className="flex flex-col gap-3 max-w-xl">
+            <h2 className="headline text-2xl">Three No&apos;s</h2>
+            <ul className="flex flex-col gap-2 font-mono text-sm text-ink-2">
+              <li>— No Inter/Geist as the sole body typeface</li>
+              <li>— No neon-green, indigo, or purple gradient heroes</li>
+              <li>— No generic four-card icon-box feature grids</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article className="flex flex-col gap-8">
       <p className="eyebrow">立场 · 反 AI slop</p>
