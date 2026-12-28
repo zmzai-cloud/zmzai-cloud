@@ -28,18 +28,24 @@ export default async function HomePage() {
         ["zheye", "Local Markdown knowledge base with source-checked AI answers"],
         ["lectern", "Edit local repos, inspect visual diffs, and run tests"],
         ["memory", "Source-backed, scoped long-term memory for AI agents"],
-        ["relay", "Call models via one OpenAI-compatible API and track billing"],
-        ["sandbox", "Run code safely inside isolated containers"],
       ]
     : [
         ["zheye", "纯本地 Markdown 知识库，AI 每句回答可跳回原文核对"],
         ["lectern", "在本地项目修改代码、查看差异、运行测试"],
         ["memory", "有出处、可限范围的 Agent 长期记忆工作台"],
-        ["relay", "用一个 API 接入模型，查看用量与费用"],
-        ["sandbox", "在隔离环境中运行代码"],
       ];
 
+  const infraOrder: Array<[string, string]> = isEn
+    ? [["relay", "OpenAI-compatible LLM API gateway, routing, and billing"]]
+    : [["relay", "兼容 OpenAI 的自托管模型网关、路由与计费"]];
+
   const products = featuredOrder.map(([id, task]) => {
+    const product = catalog.find((item) => item.id === id);
+    if (!product) throw new Error(`产品目录缺少 ${id}`);
+    return { ...product, task };
+  });
+
+  const infra = infraOrder.map(([id, task]) => {
     const product = catalog.find((item) => item.id === id);
     if (!product) throw new Error(`产品目录缺少 ${id}`);
     return { ...product, task };
@@ -115,7 +121,7 @@ export default async function HomePage() {
       </div>
       <TaskStory locale={locale} />
       <section id="products" className="orbit-section">
-        <span className="orbit-kicker">{isEn ? "Products" : "产品目录"}</span>
+        <span className="orbit-kicker">{isEn ? "Core open-source tools" : "核心开源产品"}</span>
         <h2>{isEn ? "What are you building today?" : "你今天想做什么？"}</h2>
         {products.map(({ id, name, task, href, status }) => {
           const label =
@@ -136,6 +142,19 @@ export default async function HomePage() {
             </a>
           );
         })}
+        <div className="orbit-infra">
+          <span className="orbit-kicker">{isEn ? "Infrastructure" : "基础设施"}</span>
+          {infra.map(({ id, name, task, href }) => (
+            <a className="orbit-product" key={id} href={href}>
+              <strong>{name}</strong>
+              <span>{task}</span>
+              <small>↗</small>
+            </a>
+          ))}
+        </div>
+        <div className="orbit-links">
+          <a href="/projects">{isEn ? "Full directory (incl. Sandbox)" : "查看全部产品（含 Sandbox）"} ↗</a>
+        </div>
       </section>
       <section id="faq" className="orbit-section">
         <span className="orbit-kicker">{isEn ? "FAQ" : "常见问题"}</span>

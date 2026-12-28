@@ -68,6 +68,8 @@ main.page-shell:has(.orbit) { width: 100%; padding: 0; }
 .orbit-example [data-tone="+"],.orbit-example [data-tone="✓"] { color:#9be2aa; }
 .orbit-example a,.orbit-links {font-size: 15px; color: var(--spark); }
 .orbit-product, .orbit summary { border-top: 1px solid var(--divider); padding: 22px 0; cursor:pointer; font-size:20px; }
+.orbit-infra { margin-top: 40px; }
+.orbit-infra .orbit-kicker { display: block; margin-bottom: 12px; color: var(--fog); font-size: 13px; }
 .orbit-product strong { width: 30%; font: 600 22px Arial,sans-serif; }
 .orbit-product span { color:var(--fog); font-size: 16px; }
 .orbit-product small, .orbit summary:after { margin-left:auto; color:var(--spark); }
