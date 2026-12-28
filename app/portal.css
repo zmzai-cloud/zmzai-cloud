@@ -24,8 +24,8 @@ main.page-shell:has(.orbit) { width: 100%; padding: 0; }
 .orbit-brand > *,body:has(.orbit) > footer img { filter: grayscale(1) brightness(0) invert(1); }
 .orbit-nav nav { gap: clamp(16px,2.2vw,36px); font-size: 14px; color: #dbdbdf; }
 .orbit-actions { gap: 10px; flex-shrink: 0; }
-.orbit-nav button { border: 1px solid #ffffff50; padding: 8px 18px; border-radius: 999px; font-size: 14px; cursor: pointer; }
-.orbit-nav .orbit-lang { padding: 8px 13px; font-family: "SF Mono", Menlo, monospace; font-size: 12px; color: #dbdbdf; border-color: #ffffff30; }
+.orbit-nav button { border: 1px solid #ffffff50; padding: 8px 18px; min-height: 38px; border-radius: 999px; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.orbit-nav .orbit-lang { padding: 8px 14px; min-height: 38px; font-family: "SF Mono", Menlo, monospace; font-size: 12px; color: #dbdbdf; border-color: #ffffff30; }
 .orbit-nav button:hover { border-color: var(--spark); color: var(--spark); }
 .orbit a:hover, .orbit-nav a:hover, .orbit summary:hover { color: var(--spark); }
 .orbit-hero { position: relative; min-height: clamp(565px,45vw,720px); display: flex; align-items: center; isolation:isolate; }
@@ -95,9 +95,9 @@ body:has(.orbit) > footer p { color:var(--fog); }
 }
 @media(max-width: 680px) {
   body:has(.orbit) { --spread: 89%; }
-  .orbit-nav nav { justify-content:space-between; gap:8px; }
-  .orbit-nav nav a { font-size: clamp(11px,3vw,14px); }
-  .orbit-nav nav a { white-space:nowrap; }
+  .orbit-nav nav { justify-content: flex-start; gap: 10px 14px; }
+  .orbit-nav nav a { font-size: 13px; padding-block: 4px; white-space: nowrap; }
+  .orbit-nav button { padding: 8px 14px; font-size: 13px; }
   .orbit-hero { flex-direction:column; align-items:stretch; }
   .orbit-copy { padding: 45px 0 0; }
   .orbit-copy h1 { font-size: clamp(35px,10vw,54px); }

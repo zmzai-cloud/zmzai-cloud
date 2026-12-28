@@ -96,6 +96,7 @@ export const allProducts: ProductLine[] = [
       "Open a local repository, describe tasks in natural language, inspect visual diffs, command logs, and test results.",
     status: "live",
     href: "https://code.zmzai.cloud",
+    enHref: "https://code.zmzai.cloud/en/",
     supportsReturnUrl: false,
   },
   {

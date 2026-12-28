@@ -63,7 +63,7 @@ const scenesByLocale: Record<Locale, Scene[]> = {
     {
       title: "Fix & verify locally",
       product: "ZMZAI Code",
-      href: "https://code.zmzai.cloud",
+      href: "https://code.zmzai.cloud/en/",
       text: "Inspect the visual diff on your machine, fix the boundary check, and run regression tests.",
       lines: [
         "src/shipping.ts",
