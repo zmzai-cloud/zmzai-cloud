@@ -10,10 +10,7 @@ DEPLOY_TARGETS=(
   "hub|zmzai-cloud|3013|zmzai.cloud"
   "blog|blog|3014|blog.zmzai.cloud"
   "sandbox|zmzai-sandbox|3010|sandbox.zmzai.cloud"
-  "agent|zmzai-agent|3011|agent.zmzai.cloud"
   "arena|zmzai-arena|3000|arena.zmzai.cloud"
   "data|zmzai-data|3004|data.zmzai.cloud"
   "memory|zmzai-memory|3015|memory.zmzai.cloud"
-  "billing|zmzai-billing|3005|billing.zmzai.cloud"
-  "status|zmzai-status|3006|status.zmzai.cloud"
 )
