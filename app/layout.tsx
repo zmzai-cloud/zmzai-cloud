@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const isEn = locale === "en";
-  const title = isEn ? "ZMZAI · Local-First Open-Source AI Tools" : "ZMZAI · 知末智云";
+  const title = isEn ? "ZMZAI · Local-First Open-Source AI Tools" : "ZMZAI · 本地优先的开源 AI 工具";
   const description = isEn
     ? "Local-first, open-source AI tools: Zheye for source-checked Markdown notes, ZMZAI Code for local repo editing and tests, plus Memory, Relay, and Sandbox."
     : "本地优先的开源 AI 工具：用折页 Zheye 管理可核对出处的知识库，用 ZMZAI Code 在本地修改和验证代码，配合 Memory、Relay 与 Sandbox。";
@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: "https://zmzai.cloud",
-      siteName: isEn ? "ZMZAI" : "ZMZAI · 知末智云",
+      siteName: "ZMZAI",
       type: "website",
       locale: isEn ? "en_US" : "zh_CN",
       images: ["/icon.png"],

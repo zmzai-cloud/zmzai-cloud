@@ -53,7 +53,7 @@ export const allProducts: ProductLine[] = [
     enLabel: "Hub",
     name: "ZMZAI",
     enName: "ZMZAI",
-    tagline: "知末智云官网",
+    tagline: "ZMZAI 官网",
     enTagline: "ZMZAI Product Hub",
     description:
       "查看产品目录、打开工作区，管理账号和常用入口。",

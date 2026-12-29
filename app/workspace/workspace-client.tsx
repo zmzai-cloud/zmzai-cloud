@@ -83,7 +83,7 @@ export function WorkspaceClient({
         <h1 className="headline max-w-3xl text-4xl sm:text-5xl">
           {isEn
             ? "Launch your ZMZAI tools from one place."
-            : "从这里，进入知末智云的 AI 产品系统。"}
+            : "从这里，进入 ZMZAI 的 AI 产品系统。"}
         </h1>
         <p className="max-w-2xl text-lg leading-8 text-ink/75">
           {isEn

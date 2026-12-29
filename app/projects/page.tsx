@@ -21,7 +21,7 @@ export default async function ProjectsPage() {
       <header className="flex flex-col gap-4">
         <p className="eyebrow">{isEn ? "Directory" : "产品目录"}</p>
         <h1 className="headline text-4xl">
-          {isEn ? "Products in ZMZAI" : "知末智云里的工程"}
+          {isEn ? "Products in ZMZAI" : "ZMZAI 产品目录"}
         </h1>
         <p className="max-w-2xl text-ink-2/80">
           {isEn

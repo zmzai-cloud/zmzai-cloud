@@ -1,4 +1,4 @@
-# Design — zmzai.cloud 知末智云
+# Design — ZMZAI (zmzai.cloud)
 
 Locked design system. Future Hallmark runs read this file first; pages defer
 to it. Amend intentionally — the file is the rule.
@@ -9,7 +9,7 @@ to it. Amend intentionally — the file is the rule.
 > 历史存档。
 
 Locked via Hallmark **Study** for the `zmzai.cloud` hub brand, the umbrella
-site hosting 知末智云's OPC project collection. Each sub-project shares this
+site hosting ZMZAI's OPC project collection. Each sub-project shares this
 chassis and may declare a project-level accent under `## Variants`.
 
 ## System

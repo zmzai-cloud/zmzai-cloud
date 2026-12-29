@@ -11,7 +11,7 @@ export function SiteFooter({ locale = "zh" }: { locale?: Locale }) {
           <p className="font-mono text-xs text-muted">
             zmzai.cloud
             <br />
-            {isEn ? "Local-first open-source AI tools" : "知末智云 · 本地优先的开源 AI 工具"}
+            {isEn ? "Local-first open-source AI tools" : "ZMZAI · 本地优先的开源 AI 工具"}
           </p>
         </div>
         <p className="max-w-xs font-mono text-xs text-muted sm:text-right">
