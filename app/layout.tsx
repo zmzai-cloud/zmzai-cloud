@@ -4,7 +4,7 @@ import "./portal.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { getLocale } from "@/lib/i18n";
-import { getCurrentUser } from "@/providers/auth/session";
+import { getSession } from "@/providers/auth/session";
 
 // 依赖 session 与语言 cookie，必须每次动态渲染，避免缓存错误状态
 export const dynamic = "force-dynamic";
@@ -51,11 +51,11 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [user, locale] = await Promise.all([getCurrentUser(), getLocale()]);
+  const [session, locale] = await Promise.all([getSession(), getLocale()]);
   return (
     <html lang={locale === "en" ? "en" : "zh-CN"}>
       <body>
-        <SiteHeader isAuthenticated={Boolean(user)} locale={locale} />
+        <SiteHeader sessionStatus={session.status} locale={locale} />
         <main className="orbit-main">{children}</main>
         <SiteFooter locale={locale} />
       </body>

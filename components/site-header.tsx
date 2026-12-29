@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@zmzai/theme";
 import { LangToggle } from "@/components/lang-toggle";
 import type { Locale } from "@/lib/i18n";
+import type { SessionStatus } from "@/providers/auth/session";
 
 const AUTH_URL = process.env.NEXT_PUBLIC_AUTH_URL ?? "https://auth.zmzai.cloud";
 
@@ -21,10 +22,10 @@ function workspaceUrl(): string {
  * SiteHeader — 全站统一使用暗色轨道导航（.orbit-nav）。
  */
 export function SiteHeader({
-  isAuthenticated = false,
+  sessionStatus,
   locale = "zh",
 }: {
-  isAuthenticated?: boolean;
+  sessionStatus: SessionStatus;
   locale?: Locale;
 }) {
   const pathname = usePathname() ?? "/";
@@ -43,8 +44,9 @@ export function SiteHeader({
         blogHref: "https://blog.zmzai.cloud/en",
         ecosystem: "Ecosystem",
         ecosystemAria: "Ulanxx open-source profile",
-        workspace: "Workspace",
-        login: "Sign in",
+        authenticated: "Workspace",
+        anonymous: "Sign in",
+        unavailable: "Retry sign-in",
       }
     : {
         navLabel: "主导航",
@@ -57,15 +59,16 @@ export function SiteHeader({
         blogHref: "https://blog.zmzai.cloud/blog",
         ecosystem: "生态",
         ecosystemAria: "Ulanxx 开源主页",
-        workspace: "进入工作台",
-        login: "登录",
+        authenticated: "进入工作台",
+        anonymous: "登录",
+        unavailable: "重试验证",
       };
 
   const handleAuth = () => {
     window.location.assign(
-      isAuthenticated
-        ? workspaceUrl()
-        : `${AUTH_URL}/login?next=${encodeURIComponent(workspaceUrl())}`
+      sessionStatus === "anonymous"
+        ? `${AUTH_URL}/login?next=${encodeURIComponent(workspaceUrl())}`
+        : workspaceUrl()
     );
   };
 
@@ -111,7 +114,7 @@ export function SiteHeader({
       <div className="orbit-actions">
         <LangToggle locale={locale} variant="orbit" />
         <button type="button" onClick={handleAuth}>
-          {isAuthenticated ? copy.workspace : copy.login}　↗
+          {copy[sessionStatus]}　↗
         </button>
       </div>
     </header>

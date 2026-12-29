@@ -5,6 +5,8 @@ import { destroySession } from "@/providers/auth/session";
 export const dynamic = "force-dynamic";
 
 export async function POST() {
-  await destroySession();
+  if (!(await destroySession())) {
+    return NextResponse.json({ ok: false }, { status: 503 });
+  }
   return NextResponse.json({ ok: true });
 }
