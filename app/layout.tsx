@@ -56,7 +56,7 @@ export default async function RootLayout({
     <html lang={locale === "en" ? "en" : "zh-CN"}>
       <body>
         <SiteHeader isAuthenticated={Boolean(user)} locale={locale} />
-        <main className="page-shell py-16">{children}</main>
+        <main className="orbit-main">{children}</main>
         <SiteFooter locale={locale} />
       </body>
     </html>
