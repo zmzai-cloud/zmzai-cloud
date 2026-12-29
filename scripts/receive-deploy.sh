@@ -21,7 +21,8 @@ ROOT="/opt/zmzai"
 SCRIPTS="$ROOT/scripts"
 INCOMING="$ROOT/incoming"
 RELEASES="$ROOT/releases"
-APPS="$ROOT/apps"
+# 不放在旧 apps/<app> 下，避免 pnpm 向上发现旧版 pnpm-workspace.yaml。
+DEPS="$ROOT/dependencies"
 ENVS="$ROOT/envs"
 LOCK="$ROOT/receive-deploy.lock"
 KEEP=3                                   # 每个应用保留的 release 份数
@@ -53,49 +54,135 @@ lookup() {
   return 1
 }
 
-# 重启 pm2 进程指向指定目录（delete+start，保证 cwd 生效）。
-# 直接调 node 跑 next，不走 pnpm 包装层（曾出现 pnpm 包装进程挂起而 next 子进程消失）。
-pm2_start_release() { # $1=app $2=port $3=release_dir
-  local app="$1" port="$2" dir="$3"
-  if [ "$app" = "agent" ]; then
-    run_runner "pm2 delete $app >/dev/null 2>&1 || true; PORT=$port pm2 start '$AGENT_NODE_BIN/node $dir/node_modules/next/dist/bin/next start -p $port' --name $app --cwd '$dir' >/dev/null 2>&1 && pm2 save >/dev/null"
-  else
-    run_runner "pm2 delete $app >/dev/null 2>&1 || true; PORT=$port pm2 start 'node $dir/node_modules/next/dist/bin/next start -p $port' --name $app --cwd '$dir' >/dev/null 2>&1 && pm2 save >/dev/null"
-  fi
-}
-
-# Arena 启动时会预加载策略回测，实测可能超过 80 秒，等待就绪后再放行。
-# 其他站点沿用原有首页探测，收到 HTTP 响应即视为进程存活。
+# 探测无需登录的本地接口。首页可能跳转登录，健康接口不允许跳转。
 health_check() { # $1=port $2=app
-  local port="$1" app="$2" i code attempts=8 path=/ ready=0
-  if [ "$app" = arena ]; then
-    attempts=20
-    path=/api/health
-  fi
+  local port="$1" app="$2" i code attempts=8 path=/api/health timeout=4 ready=0 required=1
+  case "$app" in
+    # Arena 预加载策略回测时可能短暂响应一次，需连续两次成功。
+    arena) attempts=20; required=2 ;;
+    # Blog 默认浅检查不连库，深检查的 MongoDB 服务器选择超时为 5 秒。
+    blog) path='/api/health?deep=1'; timeout=7 ;;
+  esac
   for ((i=0; i<attempts; i++)); do
-    code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 4 "http://127.0.0.1:$port$path" 2>/dev/null || true)"
-    if [ "$app" = arena ]; then
-      # 避免刚开始监听、尚未加载完策略时的一次短暂成功。
-      if [ "$code" = 200 ]; then
-        [ "$ready" = 1 ] && return 0
-        ready=1
-      else
-        ready=0
-      fi
-    elif [ -n "$code" ] && [ "$code" != 000 ]; then
-      return 0
+    # curl 传输超时时也可能已收到 200 响应头，需同时检查退出码。
+    code="$(curl -q -s --noproxy '*' -o /dev/null -w '%{http_code}' --max-time "$timeout" \
+      "http://127.0.0.1:$port$path")" || code="curl($?)"
+    if [ "$code" = 200 ]; then
+      ready=$((ready+1))
+      [ "$ready" -ge "$required" ] && return 0
+    else
+      ready=0
     fi
-    sleep 3
+    if (( i+1 < attempts )); then sleep 3; fi
   done
+  log "健康检查失败：$app :$port$path，尝试 $attempts 次，最后响应 $code，连续成功 $ready/$required"
   return 1
 }
 
-# 清理：只保留最近 KEEP 份 release
-cleanup_releases() { # $1=app
-  local app="$1" dir="$RELEASES/$app" old
-  ls -1dt "$dir"/[0-9a-f]*/ 2>/dev/null | tail -n "+$((KEEP+1))" | while read -r old; do
-    [ -z "$old" ] && continue
-    rm -rf "$old" && log "清理旧 release: $old"
+# 新依赖在独立的最终路径安装，保留 pnpm 生成的路径。仅在安装成功后发布给 release。
+# 由部署锁串行调用，子 shell 的清理只作用于本次新建的目录。
+install_dependencies() (
+  local dir="$1" file
+  shift
+  mkdir "$dir"
+  trap 'rm -rf -- "$dir"' EXIT
+  for file in "$@"; do cp "$rel_dir/$file" "$dir/"; done
+  chown -R runner:runner "$dir"
+  if [ "$app" = agent ]; then
+    run_runner "cd '$dir' && '$AGENT_NODE_BIN/node' '$AGENT_PNPM_CJS' install --frozen-lockfile --offline --store-dir='$AGENT_STORE'" || fatal "agent 依赖安装失败"
+    if [ ! -f "$dir/$AGENT_SWC_DIR/next-swc.linux-x64-gnu.node" ]; then
+      mkdir -p "$dir/$AGENT_SWC_DIR"
+      tar -xzf "$AGENT_SWC_TGZ" --strip-components=1 -C "$dir/$AGENT_SWC_DIR"
+    fi
+  else
+    run_runner "cd '$dir' && pnpm install --frozen-lockfile" || fatal "依赖安装失败"
+  fi
+  [ -f "$dir/node_modules/next/dist/bin/next" ] || fatal "依赖安装后缺少 Next 入口"
+  touch "$dir/.ready"
+  trap - EXIT
+)
+
+link_dependencies() {
+  local file hash dir
+  local files=(package.json pnpm-lock.yaml)
+  for file in "${files[@]}"; do
+    [ -s "$rel_dir/$file" ] || fatal "产物缺少 $file"
+  done
+  for file in pnpm-workspace.yaml .npmrc; do
+    if [ -f "$rel_dir/$file" ]; then files+=("$file"); fi
+  done
+  # 从相对文件名和内容计算指纹，避免可选配置缺失时沿用旧配置。
+  hash="$(cd "$rel_dir" && sha256sum "${files[@]}" | sha256sum | cut -d' ' -f1)"
+  dir="$deps_root/$hash"
+  if [ ! -d "$dir" ]; then
+    log "安装依赖 $app@$hash"
+    install_dependencies "$dir" "${files[@]}"
+  else
+    [ -f "$dir/.ready" ] && [ -f "$dir/node_modules/next/dist/bin/next" ] || fatal "依赖目录不完整：$dir"
+    log "复用依赖 $app@$hash"
+  fi
+  ln -sT "$dir/node_modules" "$rel_dir/node_modules"
+}
+
+can_start() {
+  [ -n "$1" ] && [ -d "$1/.next" ] && [ -f "$1/node_modules/next/dist/bin/next" ]
+}
+
+switch_current() {
+  ln -sfn "$1" "$app_dir/.current.tmp" && mv -Tf "$app_dir/.current.tmp" "$app_dir/current"
+}
+
+pm2_remove() {
+  run_runner "if pm2 describe $app >/dev/null 2>&1; then pm2 delete $app >/dev/null; fi"
+}
+
+# 新旧版本都用真实 release 路径作为 cwd，直接用 node 跑 Next。只持久化已就绪的进程。
+start_and_check() {
+  local dir="$1" node=node
+  if [ "$app" = agent ]; then node="$AGENT_NODE_BIN/node"; fi
+  if ! pm2_remove || ! run_runner "PORT=$port pm2 start '$node $dir/node_modules/next/dist/bin/next start -p $port' --name $app --cwd '$dir' >/dev/null"; then
+    log "PM2 启动失败：$dir"
+    return 1
+  fi
+  health_check "$port" "$app" || return 1
+  if ! run_runner "pm2 save >/dev/null"; then
+    log "PM2 保存失败：$dir"
+    return 1
+  fi
+}
+
+rollback() {
+  if ! can_start "$prev"; then
+    rm -f "$app_dir/current" || log "移除失败版本的 current 失败"
+    pm2_remove || log "移除失败版本的 PM2 进程失败"
+    log "无可用回滚目标，应用可能不可用！"
+  elif switch_current "$prev" && start_and_check "$prev"; then
+    log "已回滚并通过健康检查：$prev"
+  else
+    log "回滚失败，应用可能不可用：$prev"
+  fi
+}
+
+# 保留本次和上一版本，避免目录 mtime 变化导致误删。只回收本应用无人引用的版本化依赖。
+cleanup_releases() {
+  local old dir link kept=1
+  if [[ "$prev" == "$app_dir/"* ]]; then kept=$((kept+1)); fi
+  while read -r old; do
+    [[ "${old##*/}" =~ ^[0-9a-f]+-[0-9]+(-[[:alnum:]]+)?$ ]] || continue
+    [ "$old" != "$rel_dir" ] && [ "$old" != "$prev" ] || continue
+    if (( kept < KEEP )); then
+      kept=$((kept+1))
+    else
+      rm -rf -- "$old" && log "清理旧 release: $old"
+    fi
+  done < <(ls -1dt "$app_dir"/[0-9a-f]*-* 2>/dev/null)
+
+  for dir in "$deps_root"/*; do
+    [[ "${dir##*/}" =~ ^[0-9a-f]{64}$ ]] && [ -f "$dir/.ready" ] || continue
+    for link in "$app_dir"/*/node_modules; do
+      [ "$link" -ef "$dir/node_modules" ] && continue 2
+    done
+    rm -rf -- "$dir" && log "清理未引用依赖: $dir"
   done
 }
 
@@ -131,10 +218,11 @@ case "$cmd" in
     ;;
 
   status)
-    cur="$(readlink -f "$app_dir/current" 2>/dev/null || echo none)"
+    cur=none
+    if [ -d "$app_dir/current" ]; then cur="$(readlink -f "$app_dir/current")"; fi
     echo "app=$app current=$cur"
     echo "releases:"
-    ls -1dt "$app_dir"/[0-9a-f]*/ 2>/dev/null || echo "  (无)"
+    ls -1dt "$app_dir"/[0-9a-f]*-*/ 2>/dev/null || echo "  (无)"
     echo "pm2:"
     run_runner "pm2 describe $app" 2>/dev/null | grep -E "status|restarts|uptime|exec cwd" | sed 's/^/  /' || echo "  (无 pm2 进程)"
     ;;
@@ -148,15 +236,20 @@ case "$cmd" in
     flock -w 600 9 || fatal "等待其他部署超时（>10 分钟），退出"
     log "=== 开始部署 $app@$sha → https://$domain（:${port}）==="
 
-    ts="$(date +%s)"
-    rel_dir="$app_dir/$sha-$ts"
-    prev="$(readlink -f "$app_dir/current" 2>/dev/null || true)"
-    mkdir -p "$app_dir" "$APPS/$app" "$ENVS/$app"
-    # 以 runner 身份执行安装/运行，目录必须归 runner 可写
-    chown -R runner:runner "$APPS/$app" "$app_dir" "$ENVS/$app"
+    deps_root="$DEPS/$app"
+    mkdir -p "$app_dir" "$deps_root" "$ENVS/$app"
+    chown -R runner:runner "$ENVS/$app"
 
-    # 1. 解压产物
-    rm -rf "$rel_dir" && mkdir -p "$rel_dir"
+    # 必须在切换前确认目标。current 不存在时，readlink -f 仍可能返回 current 本身。
+    prev=""
+    if [ -L "$app_dir/current" ] && can_start "$app_dir/current"; then
+      prev="$(readlink -f "$app_dir/current")"
+    elif can_start "$ROOT/$repo_dir"; then
+      prev="$ROOT/$repo_dir"
+    fi
+
+    # 1. 同一秒重试同一 SHA 也不能覆盖当前 release。
+    rel_dir="$(mktemp -d "$app_dir/$sha-$(date +%s)-XXXXXX")"
     tar -xzf "$tarball" -C "$rel_dir"
     [ -d "$rel_dir/.next" ] || fatal "包内缺少 .next（$rel_dir）"
     chown -R runner:runner "$rel_dir"
@@ -168,56 +261,21 @@ case "$cmd" in
       fi
     done
 
-    # 3. 依赖：lockfile 哈希变化（或首次）才重装，否则复用 apps/<app>/node_modules
-    lock_hash="$(sha256sum "$rel_dir/pnpm-lock.yaml" 2>/dev/null | cut -d' ' -f1 || echo none)"
-    prev_hash="$(cat "$APPS/$app/.lock-hash" 2>/dev/null || echo none)"
-    if [ ! -d "$APPS/$app/node_modules" ] || [ "$lock_hash" != "$prev_hash" ]; then
-      log "依赖安装（lock=$lock_hash）..."
-      cp "$rel_dir/package.json" "$rel_dir/pnpm-lock.yaml" "$APPS/$app/" 2>/dev/null || true
-      [ -f "$rel_dir/pnpm-workspace.yaml" ] && cp "$rel_dir/pnpm-workspace.yaml" "$APPS/$app/"
-      [ -f "$rel_dir/.npmrc" ] && cp "$rel_dir/.npmrc" "$APPS/$app/"
-      if [ "$app" = "agent" ]; then
-        run_runner "cd '$APPS/$app' && '$AGENT_NODE_BIN/node' '$AGENT_PNPM_CJS' install --frozen-lockfile --offline --store-dir='$AGENT_STORE'" || fatal "agent 依赖安装失败"
-        if [ ! -f "$APPS/$app/$AGENT_SWC_DIR/next-swc.linux-x64-gnu.node" ]; then
-          mkdir -p "$APPS/$app/$AGENT_SWC_DIR"
-          tar -xzf "$AGENT_SWC_TGZ" --strip-components=1 -C "$APPS/$app/$AGENT_SWC_DIR"
-        fi
-      else
-        run_runner "cd '$APPS/$app' && pnpm install --frozen-lockfile" || fatal "依赖安装失败"
-      fi
-      echo "$lock_hash" > "$APPS/$app/.lock-hash"
-    else
-      log "依赖未变化，复用 node_modules"
-    fi
-    [ -d "$APPS/$app/node_modules" ] || fatal "node_modules 缺失"
-    ln -sfn "$APPS/$app/node_modules" "$rel_dir/node_modules"
+    # 3. 旧版 apps/<app>/node_modules 保持原样，新版按应用和依赖指纹隔离。
+    link_dependencies
 
-    # 4. 原子切换 current → 新 release
-    ln -sfn "$rel_dir" "$app_dir/.current.tmp"
-    mv -Tf "$app_dir/.current.tmp" "$app_dir/current"
+    # 4. 切换后显式接住 PM2 启动、探测和保存错误，避免 set -e 跳过回滚。
+    switch_current "$rel_dir"
     log "current → $rel_dir"
-
-    # 5. pm2 重启 + 健康检查（失败回滚）
-    pm2_start_release "$app" "$port" "$rel_dir"
-    if health_check "$port" "$app"; then
-      log "健康检查通过（$app，端口 $port）"
-      rm -f "$tarball"
-      cleanup_releases "$app"
-      log "=== 部署完成 $app@$sha → https://$domain ==="
-    else
-      log "健康检查失败，回滚..."
-      if [ -n "$prev" ] && [ -d "$prev/.next" ]; then
-        ln -sfn "$prev" "$app_dir/current"
-        pm2_start_release "$app" "$port" "$prev"
-        log "已回滚到上一 release: $prev"
-      elif [ -f "/opt/zmzai/$repo_dir/node_modules/.bin/next" ] && [ -d "/opt/zmzai/$repo_dir/.next" ]; then
-        pm2_start_release "$app" "$port" "/opt/zmzai/$repo_dir"
-        log "已回滚到旧部署目录: /opt/zmzai/$repo_dir"
-      else
-        log "无可用回滚目标，应用可能不可用！"
-      fi
+    if ! start_and_check "$rel_dir"; then
+      log "部署失败，开始回滚 $app@$sha"
+      rollback
       exit 1
     fi
+    log "健康检查通过（$app，端口 $port）"
+    rm -f "$tarball"
+    cleanup_releases
+    log "=== 部署完成 $app@$sha → https://$domain ==="
     ;;
 
   *)
